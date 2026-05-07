@@ -1,0 +1,5568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spanish Verb Tense Builder</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --panel: #ffffff;
+      --text: #1f2933;
+      --muted: #667085;
+      --line: #d9dee8;
+      --accent: #1f4b99;
+      --accent-soft: #e8efff;
+      --success: #126b45;
+      --warn: #9a3412;
+      --shadow: 0 18px 45px rgba(31, 41, 51, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #fff 0, var(--bg) 42%, #ece8df 100%);
+      line-height: 1.35;
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 18px 50px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(217,222,232,0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .intro {
+      padding: 26px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 760px;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #7c2d12;
+      font-size: 14px;
+    }
+
+    .controls {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input, select, button, textarea {
+      font: inherit;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 12px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 75, 153, 0.13);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--line);
+    }
+
+    button.soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    .status.ok {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .status.warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .quick-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--accent);
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0 10px;
+      flex-wrap: wrap;
+    }
+
+    .verb-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .verb-meta {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      vertical-align: top;
+      padding: 12px 10px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th:last-child, td:last-child {
+      border-right: 0;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f8fafc;
+      color: #344054;
+      font-size: 13px;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    th:first-child, td:first-child {
+      width: 210px;
+    }
+
+    .tense-name {
+      font-weight: 900;
+      color: #111827;
+    }
+
+    .tense-hint {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .spanish {
+      display: block;
+      font-weight: 900;
+      color: #111827;
+      font-size: 17px;
+      margin-bottom: 3px;
+    }
+
+    .english {
+      display: block;
+      color: #475467;
+      font-size: 13px;
+    }
+
+    .tools {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    details {
+      padding: 18px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .custom-form {
+      margin-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      resize: vertical;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .tools, .grid2 {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        padding: 16px 10px 35px;
+      }
+
+      .intro, .controls {
+        padding: 18px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+
+      .hero, .tools, .btn-row, .quick-list, .note, .status {
+        display: none !important;
+      }
+
+      .toolbar {
+        margin: 0 0 8px;
+      }
+
+      .table-wrap {
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 10px;
+      }
+
+      th, td {
+        padding: 5px 4px;
+      }
+
+      .spanish {
+        font-size: 11px;
+      }
+
+      .english, .tense-hint, .verb-meta {
+        font-size: 8px;
+      }
+
+      .verb-title {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="intro card">
+        <h1>Spanish Verb Tense Builder</h1>
+        <p class="subtitle">Type an English verb and generate the same 16-tense learner chart format: Spanish form on top and English translation underneath for I, you, he/she/it, we and they.</p>
+        <div class="note"><strong>Best use:</strong> For any verb already in the expanded word bank, type the English word only. For a new verb, type the English word and enter the Spanish infinitive below. Regular Spanish verbs are generated automatically and many common irregular or stem-changing verbs are built in.</div>
+        <div class="quick-list" id="quickList"></div>
+      </div>
+
+      <div class="controls card">
+        <div>
+          <label for="englishInput">English verb</label>
+          <input id="englishInput" list="verbOptions" placeholder="Example: speak, have, go, want, eat" autocomplete="off" />
+          <datalist id="verbOptions"></datalist>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="spanishOverride">Spanish infinitive override</label>
+            <input id="spanishOverride" placeholder="Optional: hablar, comer, vivir" autocomplete="off" />
+          </div>
+          <div id="matchBox" class="hidden">
+            <label for="matchSelect">Meaning match</label>
+            <select id="matchSelect"></select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="generateBtn">Generate Chart</button>
+          <button class="secondary" id="printBtn">Print</button>
+          <button class="secondary" id="copyBtn">Copy Table</button>
+          <button class="soft" id="csvBtn">Download CSV</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <h2 class="verb-title" id="verbTitle">Hablar</h2>
+        <div class="verb-meta" id="verbMeta">to speak</div>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table id="resultTable" aria-label="Spanish verb tense table">
+        <thead>
+          <tr>
+            <th>Tense</th>
+            <th>I</th>
+            <th>You</th>
+            <th>H/S/I</th>
+            <th>We</th>
+            <th>They</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="tools">
+      <details class="card">
+        <summary>Add a custom regular verb</summary>
+        <div class="custom-form">
+          <div class="grid2">
+            <div>
+              <label for="customEnglish">English base verb</label>
+              <input id="customEnglish" placeholder="Example: repair" />
+            </div>
+            <div>
+              <label for="customSpanish">Spanish infinitive</label>
+              <input id="customSpanish" placeholder="Example: reparar" />
+            </div>
+          </div>
+          <div>
+            <label for="customMeaning">Displayed meaning</label>
+            <input id="customMeaning" placeholder="Example: to repair" />
+          </div>
+          <div class="btn-row">
+            <button id="saveCustomBtn">Save Custom Verb</button>
+            <button class="secondary" id="clearCustomBtn">Clear Saved Custom Verbs</button>
+          </div>
+          <p class="small">Saved custom verbs stay in this browser. This works best for regular -ar, -er and -ir verbs.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Word bank and limits</summary>
+        <p class="small">This is an offline browser app. It does not call Google Translate or any paid API. It now includes a much larger English-to-Spanish verb bank plus common Spanish irregulars, spelling changes and stem changes. For verbs not in the bank, enter the Spanish infinitive override.</p>
+        <textarea id="wordBank" readonly></textarea>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const PEOPLE = [
+      { key: 'i', label: 'I', subject: 'I', be: 'am', was: 'was', have: 'have', idx: 0 },
+      { key: 'you', label: 'You', subject: 'you', be: 'are', was: 'were', have: 'have', idx: 1 },
+      { key: 'hsi', label: 'H/S/I', subject: 'he/she/it', be: 'is', was: 'was', have: 'has', idx: 2 },
+      { key: 'we', label: 'We', subject: 'we', be: 'are', was: 'were', have: 'have', idx: 3 },
+      { key: 'they', label: 'They', subject: 'they', be: 'are', was: 'were', have: 'have', idx: 4 }
+    ];
+
+    const TENSES = [
+      { id: 'present', name: '1. Present', hint: 'simple present' },
+      { id: 'preterite', name: '2. Past', hint: 'preterite' },
+      { id: 'imperfect', name: '3. Imperfect', hint: 'used to / was doing' },
+      { id: 'presentProgressive', name: '4. Present Progressive', hint: 'am / are / is doing' },
+      { id: 'presentPerfect', name: '5. Present Perfect', hint: 'have / has done' },
+      { id: 'pastPerfect', name: '6. Past Perfect', hint: 'had done' },
+      { id: 'presentPerfectProgressive', name: '7. Present Perfect Progressive', hint: 'have been doing' },
+      { id: 'pastPerfectProgressive', name: '8. Past Perfect Progressive', hint: 'had been doing' },
+      { id: 'future', name: '9. Future', hint: 'will do' },
+      { id: 'futureProgressive', name: '10. Future Progressive', hint: 'will be doing' },
+      { id: 'futurePerfect', name: '11. Future Perfect', hint: 'will have done' },
+      { id: 'futurePerfectProgressive', name: '12. Future Perfect Progressive', hint: 'will have been doing' },
+      { id: 'conditional', name: '13. Conditional', hint: 'would do' },
+      { id: 'conditionalProgressive', name: '14. Conditional Progressive', hint: 'would be doing' },
+      { id: 'conditionalPerfect', name: '15. Conditional Perfect', hint: 'would have done' },
+      { id: 'conditionalPerfectProgressive', name: '16. Conditional Perfect Progressive', hint: 'would have been doing' }
+    ];
+
+    const HELPERS = {
+      estar: {
+        present: ['estoy', 'estás', 'está', 'estamos', 'están'],
+        imperfect: ['estaba', 'estabas', 'estaba', 'estábamos', 'estaban'],
+        future: ['estaré', 'estarás', 'estará', 'estaremos', 'estarán'],
+        conditional: ['estaría', 'estarías', 'estaría', 'estaríamos', 'estarían']
+      },
+      haber: {
+        present: ['he', 'has', 'ha', 'hemos', 'han'],
+        imperfect: ['había', 'habías', 'había', 'habíamos', 'habían'],
+        future: ['habré', 'habrás', 'habrá', 'habremos', 'habrán'],
+        conditional: ['habría', 'habrías', 'habría', 'habríamos', 'habrían']
+      }
+    };
+
+    const VERBS = {
+      ser: {
+        infinitive: 'ser', meaning: 'to be', english: { base: 'be', third: 'is', past: 'was', pp: 'been', ing: 'being', type: 'beIdentity' },
+        present: ['soy', 'eres', 'es', 'somos', 'son'],
+        preterite: ['fui', 'fuiste', 'fue', 'fuimos', 'fueron'],
+        imperfect: ['era', 'eras', 'era', 'éramos', 'eran'],
+        futureStem: 'ser', conditionalStem: 'ser', gerund: 'siendo', participle: 'sido'
+      },
+      estar: {
+        infinitive: 'estar', meaning: 'to be / to be located', english: { base: 'be', third: 'is', past: 'was', pp: 'been', ing: 'being', type: 'beLocation' },
+        present: ['estoy', 'estás', 'está', 'estamos', 'están'],
+        preterite: ['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvieron'],
+        imperfect: ['estaba', 'estabas', 'estaba', 'estábamos', 'estaban'],
+        futureStem: 'estar', conditionalStem: 'estar', gerund: 'estando', participle: 'estado'
+      },
+      tener: {
+        infinitive: 'tener', meaning: 'to have', english: { base: 'have', third: 'has', past: 'had', pp: 'had', ing: 'having' },
+        present: ['tengo', 'tienes', 'tiene', 'tenemos', 'tienen'],
+        preterite: ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvieron'],
+        imperfect: ['tenía', 'tenías', 'tenía', 'teníamos', 'tenían'],
+        futureStem: 'tendr', conditionalStem: 'tendr', gerund: 'teniendo', participle: 'tenido'
+      },
+      hacer: {
+        infinitive: 'hacer', meaning: 'to do / to make', english: { base: 'do / make', third: 'does / makes', past: 'did / made', pp: 'done / made', ing: 'doing / making' },
+        present: ['hago', 'haces', 'hace', 'hacemos', 'hacen'],
+        preterite: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicieron'],
+        imperfect: ['hacía', 'hacías', 'hacía', 'hacíamos', 'hacían'],
+        futureStem: 'har', conditionalStem: 'har', gerund: 'haciendo', participle: 'hecho'
+      },
+      poder: {
+        infinitive: 'poder', meaning: 'to be able to / can', english: { base: 'be able to', third: 'is able to', past: 'could / was able to', pp: 'been able to', ing: 'being able to', type: 'ability' },
+        present: ['puedo', 'puedes', 'puede', 'podemos', 'pueden'],
+        preterite: ['pude', 'pudiste', 'pudo', 'pudimos', 'pudieron'],
+        imperfect: ['podía', 'podías', 'podía', 'podíamos', 'podían'],
+        futureStem: 'podr', conditionalStem: 'podr', gerund: 'pudiendo', participle: 'podido'
+      },
+      decir: {
+        infinitive: 'decir', meaning: 'to say / to tell', english: { base: 'say / tell', third: 'says / tells', past: 'said / told', pp: 'said / told', ing: 'saying / telling' },
+        present: ['digo', 'dices', 'dice', 'decimos', 'dicen'],
+        preterite: ['dije', 'dijiste', 'dijo', 'dijimos', 'dijeron'],
+        imperfect: ['decía', 'decías', 'decía', 'decíamos', 'decían'],
+        futureStem: 'dir', conditionalStem: 'dir', gerund: 'diciendo', participle: 'dicho'
+      },
+      ir: {
+        infinitive: 'ir', meaning: 'to go', english: { base: 'go', third: 'goes', past: 'went', pp: 'gone', ing: 'going' },
+        present: ['voy', 'vas', 'va', 'vamos', 'van'],
+        preterite: ['fui', 'fuiste', 'fue', 'fuimos', 'fueron'],
+        imperfect: ['iba', 'ibas', 'iba', 'íbamos', 'iban'],
+        futureStem: 'ir', conditionalStem: 'ir', gerund: 'yendo', participle: 'ido'
+      },
+      ver: {
+        infinitive: 'ver', meaning: 'to see / to watch', english: { base: 'see / watch', third: 'sees / watches', past: 'saw / watched', pp: 'seen / watched', ing: 'seeing / watching' },
+        present: ['veo', 'ves', 've', 'vemos', 'ven'],
+        preterite: ['vi', 'viste', 'vio', 'vimos', 'vieron'],
+        imperfect: ['veía', 'veías', 'veía', 'veíamos', 'veían'],
+        futureStem: 'ver', conditionalStem: 'ver', gerund: 'viendo', participle: 'visto'
+      },
+      dar: {
+        infinitive: 'dar', meaning: 'to give', english: { base: 'give', third: 'gives', past: 'gave', pp: 'given', ing: 'giving' },
+        present: ['doy', 'das', 'da', 'damos', 'dan'],
+        preterite: ['di', 'diste', 'dio', 'dimos', 'dieron'],
+        imperfect: ['daba', 'dabas', 'daba', 'dábamos', 'daban'],
+        futureStem: 'dar', conditionalStem: 'dar', gerund: 'dando', participle: 'dado'
+      },
+      querer: {
+        infinitive: 'querer', meaning: 'to want', english: { base: 'want', third: 'wants', past: 'wanted / tried to', pp: 'wanted', ing: 'wanting' },
+        present: ['quiero', 'quieres', 'quiere', 'queremos', 'quieren'],
+        preterite: ['quise', 'quisiste', 'quiso', 'quisimos', 'quisieron'],
+        imperfect: ['quería', 'querías', 'quería', 'queríamos', 'querían'],
+        futureStem: 'querr', conditionalStem: 'querr', gerund: 'queriendo', participle: 'querido'
+      },
+      venir: {
+        infinitive: 'venir', meaning: 'to come', english: { base: 'come', third: 'comes', past: 'came', pp: 'come', ing: 'coming' },
+        present: ['vengo', 'vienes', 'viene', 'venimos', 'vienen'],
+        preterite: ['vine', 'viniste', 'vino', 'vinimos', 'vinieron'],
+        imperfect: ['venía', 'venías', 'venía', 'veníamos', 'venían'],
+        futureStem: 'vendr', conditionalStem: 'vendr', gerund: 'viniendo', participle: 'venido'
+      },
+      poner: {
+        infinitive: 'poner', meaning: 'to put / to place', english: { base: 'put / place', third: 'puts / places', past: 'put / placed', pp: 'put / placed', ing: 'putting / placing' },
+        present: ['pongo', 'pones', 'pone', 'ponemos', 'ponen'],
+        preterite: ['puse', 'pusiste', 'puso', 'pusimos', 'pusieron'],
+        imperfect: ['ponía', 'ponías', 'ponía', 'poníamos', 'ponían'],
+        futureStem: 'pondr', conditionalStem: 'pondr', gerund: 'poniendo', participle: 'puesto'
+      },
+      salir: {
+        infinitive: 'salir', meaning: 'to leave / to go out', english: { base: 'leave / go out', third: 'leaves / goes out', past: 'left / went out', pp: 'left / gone out', ing: 'leaving / going out' },
+        present: ['salgo', 'sales', 'sale', 'salimos', 'salen'],
+        futureStem: 'saldr', conditionalStem: 'saldr'
+      },
+      saber: {
+        infinitive: 'saber', meaning: 'to know', english: { base: 'know', third: 'knows', past: 'knew', pp: 'known', ing: 'knowing' },
+        present: ['sé', 'sabes', 'sabe', 'sabemos', 'saben'],
+        preterite: ['supe', 'supiste', 'supo', 'supimos', 'supieron'],
+        imperfect: ['sabía', 'sabías', 'sabía', 'sabíamos', 'sabían'],
+        futureStem: 'sabr', conditionalStem: 'sabr'
+      },
+      hablar: { infinitive: 'hablar', meaning: 'to speak / to talk', english: { base: 'speak / talk', third: 'speaks / talks', past: 'spoke / talked', pp: 'spoken / talked', ing: 'speaking / talking' } },
+      trabajar: { infinitive: 'trabajar', meaning: 'to work', english: { base: 'work', third: 'works', past: 'worked', pp: 'worked', ing: 'working' } },
+      estudiar: { infinitive: 'estudiar', meaning: 'to study', english: { base: 'study', third: 'studies', past: 'studied', pp: 'studied', ing: 'studying' } },
+      mirar: { infinitive: 'mirar', meaning: 'to look / to watch', english: { base: 'look / watch', third: 'looks / watches', past: 'looked / watched', pp: 'looked / watched', ing: 'looking / watching' } },
+      escuchar: { infinitive: 'escuchar', meaning: 'to listen', english: { base: 'listen', third: 'listens', past: 'listened', pp: 'listened', ing: 'listening' } },
+      necesitar: { infinitive: 'necesitar', meaning: 'to need', english: { base: 'need', third: 'needs', past: 'needed', pp: 'needed', ing: 'needing' } },
+      usar: { infinitive: 'usar', meaning: 'to use', english: { base: 'use', third: 'uses', past: 'used', pp: 'used', ing: 'using' } },
+      comprar: { infinitive: 'comprar', meaning: 'to buy', english: { base: 'buy', third: 'buys', past: 'bought', pp: 'bought', ing: 'buying' } },
+      vender: { infinitive: 'vender', meaning: 'to sell', english: { base: 'sell', third: 'sells', past: 'sold', pp: 'sold', ing: 'selling' } },
+      comer: { infinitive: 'comer', meaning: 'to eat', english: { base: 'eat', third: 'eats', past: 'ate', pp: 'eaten', ing: 'eating' } },
+      beber: { infinitive: 'beber', meaning: 'to drink', english: { base: 'drink', third: 'drinks', past: 'drank', pp: 'drunk', ing: 'drinking' } },
+      aprender: { infinitive: 'aprender', meaning: 'to learn', english: { base: 'learn', third: 'learns', past: 'learned', pp: 'learned', ing: 'learning' } },
+      leer: { infinitive: 'leer', meaning: 'to read', english: { base: 'read', third: 'reads', past: 'read', pp: 'read', ing: 'reading' }, gerund: 'leyendo' },
+      escribir: { infinitive: 'escribir', meaning: 'to write', english: { base: 'write', third: 'writes', past: 'wrote', pp: 'written', ing: 'writing' }, participle: 'escrito' },
+      vivir: { infinitive: 'vivir', meaning: 'to live', english: { base: 'live', third: 'lives', past: 'lived', pp: 'lived', ing: 'living' } },
+      abrir: { infinitive: 'abrir', meaning: 'to open', english: { base: 'open', third: 'opens', past: 'opened', pp: 'opened', ing: 'opening' }, participle: 'abierto' },
+      recibir: { infinitive: 'recibir', meaning: 'to receive', english: { base: 'receive', third: 'receives', past: 'received', pp: 'received', ing: 'receiving' } },
+      terminar: { infinitive: 'terminar', meaning: 'to finish', english: { base: 'finish', third: 'finishes', past: 'finished', pp: 'finished', ing: 'finishing' } },
+      empezar: { infinitive: 'empezar', meaning: 'to start / to begin', english: { base: 'start / begin', third: 'starts / begins', past: 'started / began', pp: 'started / begun', ing: 'starting / beginning' }, present: ['empiezo', 'empiezas', 'empieza', 'empezamos', 'empiezan'], preterite: ['empecé', 'empezaste', 'empezó', 'empezamos', 'empezaron'] },
+      comenzar: { infinitive: 'comenzar', meaning: 'to begin / to start', english: { base: 'begin / start', third: 'begins / starts', past: 'began / started', pp: 'begun / started', ing: 'beginning / starting' }, present: ['comienzo', 'comienzas', 'comienza', 'comenzamos', 'comienzan'], preterite: ['comencé', 'comenzaste', 'comenzó', 'comenzamos', 'comenzaron'] },
+      jugar: { infinitive: 'jugar', meaning: 'to play', english: { base: 'play', third: 'plays', past: 'played', pp: 'played', ing: 'playing' }, present: ['juego', 'juegas', 'juega', 'jugamos', 'juegan'], preterite: ['jugué', 'jugaste', 'jugó', 'jugamos', 'jugaron'] },
+      pensar: { infinitive: 'pensar', meaning: 'to think', english: { base: 'think', third: 'thinks', past: 'thought', pp: 'thought', ing: 'thinking' }, present: ['pienso', 'piensas', 'piensa', 'pensamos', 'piensan'] },
+      entender: { infinitive: 'entender', meaning: 'to understand', english: { base: 'understand', third: 'understands', past: 'understood', pp: 'understood', ing: 'understanding' }, present: ['entiendo', 'entiendes', 'entiende', 'entendemos', 'entienden'] },
+      preferir: { infinitive: 'preferir', meaning: 'to prefer', english: { base: 'prefer', third: 'prefers', past: 'preferred', pp: 'preferred', ing: 'preferring' }, present: ['prefiero', 'prefieres', 'prefiere', 'preferimos', 'prefieren'], preterite: ['preferí', 'preferiste', 'prefirió', 'preferimos', 'prefirieron'], gerund: 'prefiriendo' },
+      dormir: { infinitive: 'dormir', meaning: 'to sleep', english: { base: 'sleep', third: 'sleeps', past: 'slept', pp: 'slept', ing: 'sleeping' }, present: ['duermo', 'duermes', 'duerme', 'dormimos', 'duermen'], preterite: ['dormí', 'dormiste', 'durmió', 'dormimos', 'durmieron'], gerund: 'durmiendo' },
+      pedir: { infinitive: 'pedir', meaning: 'to ask for / to order', english: { base: 'ask for / order', third: 'asks for / orders', past: 'asked for / ordered', pp: 'asked for / ordered', ing: 'asking for / ordering' }, present: ['pido', 'pides', 'pide', 'pedimos', 'piden'], preterite: ['pedí', 'pediste', 'pidió', 'pedimos', 'pidieron'], gerund: 'pidiendo' },
+      traer: { infinitive: 'traer', meaning: 'to bring', english: { base: 'bring', third: 'brings', past: 'brought', pp: 'brought', ing: 'bringing' }, present: ['traigo', 'traes', 'trae', 'traemos', 'traen'], preterite: ['traje', 'trajiste', 'trajo', 'trajimos', 'trajeron'], gerund: 'trayendo' },
+      conocer: { infinitive: 'conocer', meaning: 'to know / to meet', english: { base: 'know / meet', third: 'knows / meets', past: 'knew / met', pp: 'known / met', ing: 'knowing / meeting' }, present: ['conozco', 'conoces', 'conoce', 'conocemos', 'conocen'] },
+      buscar: { infinitive: 'buscar', meaning: 'to look for / to search', english: { base: 'look for / search', third: 'looks for / searches', past: 'looked for / searched', pp: 'looked for / searched', ing: 'looking for / searching' }, preterite: ['busqué', 'buscaste', 'buscó', 'buscamos', 'buscaron'] },
+      pagar: { infinitive: 'pagar', meaning: 'to pay', english: { base: 'pay', third: 'pays', past: 'paid', pp: 'paid', ing: 'paying' }, preterite: ['pagué', 'pagaste', 'pagó', 'pagamos', 'pagaron'] },
+      llegar: { infinitive: 'llegar', meaning: 'to arrive', english: { base: 'arrive', third: 'arrives', past: 'arrived', pp: 'arrived', ing: 'arriving' }, preterite: ['llegué', 'llegaste', 'llegó', 'llegamos', 'llegaron'] },
+      tomar: { infinitive: 'tomar', meaning: 'to take / to drink', english: { base: 'take / drink', third: 'takes / drinks', past: 'took / drank', pp: 'taken / drunk', ing: 'taking / drinking' } },
+      llevar: { infinitive: 'llevar', meaning: 'to carry / to wear', english: { base: 'carry / wear', third: 'carries / wears', past: 'carried / wore', pp: 'carried / worn', ing: 'carrying / wearing' } },
+      llamar: { infinitive: 'llamar', meaning: 'to call', english: { base: 'call', third: 'calls', past: 'called', pp: 'called', ing: 'calling' } },
+      ayudar: { infinitive: 'ayudar', meaning: 'to help', english: { base: 'help', third: 'helps', past: 'helped', pp: 'helped', ing: 'helping' } },
+      cambiar: { infinitive: 'cambiar', meaning: 'to change', english: { base: 'change', third: 'changes', past: 'changed', pp: 'changed', ing: 'changing' } },
+      limpiar: { infinitive: 'limpiar', meaning: 'to clean', english: { base: 'clean', third: 'cleans', past: 'cleaned', pp: 'cleaned', ing: 'cleaning' } },
+      cocinar: { infinitive: 'cocinar', meaning: 'to cook', english: { base: 'cook', third: 'cooks', past: 'cooked', pp: 'cooked', ing: 'cooking' } },
+      caminar: { infinitive: 'caminar', meaning: 'to walk', english: { base: 'walk', third: 'walks', past: 'walked', pp: 'walked', ing: 'walking' } },
+      correr: { infinitive: 'correr', meaning: 'to run', english: { base: 'run', third: 'runs', past: 'ran', pp: 'run', ing: 'running' } },
+      ganar: { infinitive: 'ganar', meaning: 'to win / to earn', english: { base: 'win / earn', third: 'wins / earns', past: 'won / earned', pp: 'won / earned', ing: 'winning / earning' } },
+      perder: { infinitive: 'perder', meaning: 'to lose', english: { base: 'lose', third: 'loses', past: 'lost', pp: 'lost', ing: 'losing' }, present: ['pierdo', 'pierdes', 'pierde', 'perdemos', 'pierden'] },
+      amar: { infinitive: 'amar', meaning: 'to love', english: { base: 'love', third: 'loves', past: 'loved', pp: 'loved', ing: 'loving' } },
+      esperar: { infinitive: 'esperar', meaning: 'to wait / to hope', english: { base: 'wait / hope', third: 'waits / hopes', past: 'waited / hoped', pp: 'waited / hoped', ing: 'waiting / hoping' } }
+    };
+
+    const ALIASES = {
+      'be': ['ser', 'estar'],
+      'to be': ['ser', 'estar'],
+      'be located': ['estar'],
+      'exist': ['ser'],
+      'have': ['tener'],
+      'do': ['hacer'],
+      'make': ['hacer'],
+      'can': ['poder'],
+      'be able': ['poder'],
+      'be able to': ['poder'],
+      'say': ['decir'],
+      'tell': ['decir'],
+      'go': ['ir'],
+      'see': ['ver'],
+      'watch': ['ver', 'mirar'],
+      'give': ['dar'],
+      'want': ['querer'],
+      'come': ['venir'],
+      'put': ['poner'],
+      'place': ['poner'],
+      'leave': ['salir'],
+      'go out': ['salir'],
+      'know': ['saber', 'conocer'],
+      'speak': ['hablar'],
+      'talk': ['hablar'],
+      'work': ['trabajar'],
+      'study': ['estudiar'],
+      'look': ['mirar'],
+      'listen': ['escuchar'],
+      'need': ['necesitar'],
+      'use': ['usar'],
+      'buy': ['comprar'],
+      'sell': ['vender'],
+      'eat': ['comer'],
+      'drink': ['beber', 'tomar'],
+      'learn': ['aprender'],
+      'read': ['leer'],
+      'write': ['escribir'],
+      'live': ['vivir'],
+      'open': ['abrir'],
+      'receive': ['recibir'],
+      'finish': ['terminar'],
+      'start': ['empezar', 'comenzar'],
+      'begin': ['comenzar', 'empezar'],
+      'play': ['jugar'],
+      'think': ['pensar'],
+      'understand': ['entender'],
+      'prefer': ['preferir'],
+      'sleep': ['dormir'],
+      'ask for': ['pedir'],
+      'order': ['pedir'],
+      'bring': ['traer'],
+      'meet': ['conocer'],
+      'look for': ['buscar'],
+      'search': ['buscar'],
+      'pay': ['pagar'],
+      'arrive': ['llegar'],
+      'take': ['tomar'],
+      'carry': ['llevar'],
+      'wear': ['llevar'],
+      'call': ['llamar'],
+      'help': ['ayudar'],
+      'change': ['cambiar'],
+      'clean': ['limpiar'],
+      'cook': ['cocinar'],
+      'walk': ['caminar'],
+      'run': ['correr'],
+      'win': ['ganar'],
+      'earn': ['ganar'],
+      'lose': ['perder'],
+      'love': ['amar'],
+      'wait': ['esperar'],
+      'hope': ['esperar']
+    };
+
+
+    const EXTRA_VERB_BANK = [
+      [
+            "accept",
+            "aceptar",
+            "to accept"
+      ],
+      [
+            "accompany",
+            "acompañar",
+            "to accompany"
+      ],
+      [
+            "achieve",
+            "lograr",
+            "to achieve"
+      ],
+      [
+            "add",
+            "agregar",
+            "to add"
+      ],
+      [
+            "add",
+            "añadir",
+            "to add"
+      ],
+      [
+            "admire",
+            "admirar",
+            "to admire"
+      ],
+      [
+            "admit",
+            "admitir",
+            "to admit"
+      ],
+      [
+            "advise",
+            "aconsejar",
+            "to advise"
+      ],
+      [
+            "affect",
+            "afectar",
+            "to affect"
+      ],
+      [
+            "aim",
+            "apuntar",
+            "to aim / to point"
+      ],
+      [
+            "allow",
+            "permitir",
+            "to allow / to permit"
+      ],
+      [
+            "announce",
+            "anunciar",
+            "to announce"
+      ],
+      [
+            "answer",
+            "contestar",
+            "to answer"
+      ],
+      [
+            "answer",
+            "responder",
+            "to answer / to respond"
+      ],
+      [
+            "appear",
+            "aparecer",
+            "to appear",
+            {
+                  "yo": "aparezco"
+            }
+      ],
+      [
+            "apply",
+            "aplicar",
+            "to apply"
+      ],
+      [
+            "approve",
+            "aprobar",
+            "to approve",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "argue",
+            "discutir",
+            "to argue / to discuss"
+      ],
+      [
+            "arrange",
+            "arreglar",
+            "to arrange / to fix"
+      ],
+      [
+            "arrive",
+            "llegar",
+            "to arrive"
+      ],
+      [
+            "ask",
+            "preguntar",
+            "to ask"
+      ],
+      [
+            "ask for",
+            "pedir",
+            "to ask for / to order",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "assist",
+            "asistir",
+            "to attend / to assist"
+      ],
+      [
+            "attack",
+            "atacar",
+            "to attack"
+      ],
+      [
+            "avoid",
+            "evitar",
+            "to avoid"
+      ],
+      [
+            "bake",
+            "hornear",
+            "to bake"
+      ],
+      [
+            "balance",
+            "equilibrar",
+            "to balance"
+      ],
+      [
+            "bathe",
+            "bañar",
+            "to bathe"
+      ],
+      [
+            "be born",
+            "nacer",
+            "to be born",
+            {
+                  "yo": "nazco",
+                  "english": {
+                        "base": "be born",
+                        "third": "is born",
+                        "past": "was born",
+                        "pp": "been born",
+                        "ing": "being born"
+                  }
+            }
+      ],
+      [
+            "beat",
+            "golpear",
+            "to beat / to hit",
+            {
+                  "english": {
+                        "base": "beat",
+                        "third": "beats",
+                        "past": "beat",
+                        "pp": "beaten",
+                        "ing": "beating"
+                  }
+            }
+      ],
+      [
+            "become",
+            "hacerse",
+            "to become / to make oneself",
+            {
+                  "english": {
+                        "base": "become",
+                        "third": "becomes",
+                        "past": "became",
+                        "pp": "become",
+                        "ing": "becoming"
+                  }
+            }
+      ],
+      [
+            "begin",
+            "comenzar",
+            "to begin / to start",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "begin",
+            "empezar",
+            "to start / to begin",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "believe",
+            "creer",
+            "to believe",
+            {
+                  "gerund": "creyendo"
+            }
+      ],
+      [
+            "belong",
+            "pertenecer",
+            "to belong",
+            {
+                  "yo": "pertenezco"
+            }
+      ],
+      [
+            "bite",
+            "morder",
+            "to bite",
+            {
+                  "stemChange": "o-ue",
+                  "english": {
+                        "base": "bite",
+                        "third": "bites",
+                        "past": "bit",
+                        "pp": "bitten",
+                        "ing": "biting"
+                  }
+            }
+      ],
+      [
+            "blame",
+            "culpar",
+            "to blame"
+      ],
+      [
+            "blow",
+            "soplar",
+            "to blow",
+            {
+                  "english": {
+                        "base": "blow",
+                        "third": "blows",
+                        "past": "blew",
+                        "pp": "blown",
+                        "ing": "blowing"
+                  }
+            }
+      ],
+      [
+            "boil",
+            "hervir",
+            "to boil",
+            {
+                  "stemChange": "e-ie",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "borrow",
+            "tomar",
+            "to take / to borrow"
+      ],
+      [
+            "break",
+            "romper",
+            "to break",
+            {
+                  "participle": "roto",
+                  "english": {
+                        "base": "break",
+                        "third": "breaks",
+                        "past": "broke",
+                        "pp": "broken",
+                        "ing": "breaking"
+                  }
+            }
+      ],
+      [
+            "breathe",
+            "respirar",
+            "to breathe"
+      ],
+      [
+            "bring",
+            "traer",
+            "to bring"
+      ],
+      [
+            "brush",
+            "cepillar",
+            "to brush"
+      ],
+      [
+            "build",
+            "construir",
+            "to build",
+            {
+                  "yPresent": true,
+                  "english": {
+                        "base": "build",
+                        "third": "builds",
+                        "past": "built",
+                        "pp": "built",
+                        "ing": "building"
+                  }
+            }
+      ],
+      [
+            "burn",
+            "quemar",
+            "to burn"
+      ],
+      [
+            "buy",
+            "comprar",
+            "to buy",
+            {
+                  "english": {
+                        "base": "buy",
+                        "third": "buys",
+                        "past": "bought",
+                        "pp": "bought",
+                        "ing": "buying"
+                  }
+            }
+      ],
+      [
+            "calculate",
+            "calcular",
+            "to calculate"
+      ],
+      [
+            "call",
+            "llamar",
+            "to call"
+      ],
+      [
+            "cancel",
+            "cancelar",
+            "to cancel"
+      ],
+      [
+            "capture",
+            "capturar",
+            "to capture"
+      ],
+      [
+            "care",
+            "cuidar",
+            "to care for / to take care of"
+      ],
+      [
+            "carry",
+            "llevar",
+            "to carry / to wear"
+      ],
+      [
+            "catch",
+            "atrapar",
+            "to catch",
+            {
+                  "english": {
+                        "base": "catch",
+                        "third": "catches",
+                        "past": "caught",
+                        "pp": "caught",
+                        "ing": "catching"
+                  }
+            }
+      ],
+      [
+            "celebrate",
+            "celebrar",
+            "to celebrate"
+      ],
+      [
+            "change",
+            "cambiar",
+            "to change"
+      ],
+      [
+            "charge",
+            "cobrar",
+            "to charge / to collect"
+      ],
+      [
+            "chase",
+            "perseguir",
+            "to chase / to pursue",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i",
+                  "yo": "persigo"
+            }
+      ],
+      [
+            "check",
+            "revisar",
+            "to check / to review"
+      ],
+      [
+            "choose",
+            "elegir",
+            "to choose / to elect",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i",
+                  "yo": "elijo",
+                  "english": {
+                        "base": "choose",
+                        "third": "chooses",
+                        "past": "chose",
+                        "pp": "chosen",
+                        "ing": "choosing"
+                  }
+            }
+      ],
+      [
+            "clean",
+            "limpiar",
+            "to clean"
+      ],
+      [
+            "climb",
+            "subir",
+            "to climb / to go up"
+      ],
+      [
+            "close",
+            "cerrar",
+            "to close",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "collect",
+            "coleccionar",
+            "to collect"
+      ],
+      [
+            "collect",
+            "cobrar",
+            "to collect / to charge"
+      ],
+      [
+            "combine",
+            "combinar",
+            "to combine"
+      ],
+      [
+            "come",
+            "venir",
+            "to come"
+      ],
+      [
+            "come back",
+            "volver",
+            "to return / to come back",
+            {
+                  "stemChange": "o-ue",
+                  "participle": "vuelto",
+                  "english": {
+                        "base": "come back",
+                        "third": "comes back",
+                        "past": "came back",
+                        "pp": "come back",
+                        "ing": "coming back"
+                  }
+            }
+      ],
+      [
+            "command",
+            "mandar",
+            "to command / to send"
+      ],
+      [
+            "compare",
+            "comparar",
+            "to compare"
+      ],
+      [
+            "compete",
+            "competir",
+            "to compete",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "complete",
+            "completar",
+            "to complete"
+      ],
+      [
+            "confirm",
+            "confirmar",
+            "to confirm"
+      ],
+      [
+            "connect",
+            "conectar",
+            "to connect"
+      ],
+      [
+            "conquer",
+            "conquistar",
+            "to conquer"
+      ],
+      [
+            "consider",
+            "considerar",
+            "to consider"
+      ],
+      [
+            "contain",
+            "contener",
+            "to contain",
+            {
+                  "present": [
+                        "contengo",
+                        "contienes",
+                        "contiene",
+                        "contenemos",
+                        "contienen"
+                  ],
+                  "preterite": [
+                        "contuve",
+                        "contuviste",
+                        "contuvo",
+                        "contuvimos",
+                        "contuvieron"
+                  ],
+                  "futureStem": "contendr",
+                  "conditionalStem": "contendr"
+            }
+      ],
+      [
+            "continue",
+            "continuar",
+            "to continue",
+            {
+                  "present": [
+                        "continúo",
+                        "continúas",
+                        "continúa",
+                        "continuamos",
+                        "continúan"
+                  ]
+            }
+      ],
+      [
+            "control",
+            "controlar",
+            "to control"
+      ],
+      [
+            "cook",
+            "cocinar",
+            "to cook"
+      ],
+      [
+            "copy",
+            "copiar",
+            "to copy"
+      ],
+      [
+            "correct",
+            "corregir",
+            "to correct",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i",
+                  "yo": "corrijo"
+            }
+      ],
+      [
+            "cost",
+            "costar",
+            "to cost",
+            {
+                  "stemChange": "o-ue",
+                  "english": {
+                        "base": "cost",
+                        "third": "costs",
+                        "past": "cost",
+                        "pp": "cost",
+                        "ing": "costing"
+                  }
+            }
+      ],
+      [
+            "count",
+            "contar",
+            "to count / to tell",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "cover",
+            "cubrir",
+            "to cover",
+            {
+                  "participle": "cubierto"
+            }
+      ],
+      [
+            "create",
+            "crear",
+            "to create",
+            {
+                  "gerund": "creando"
+            }
+      ],
+      [
+            "cross",
+            "cruzar",
+            "to cross"
+      ],
+      [
+            "cry",
+            "llorar",
+            "to cry"
+      ],
+      [
+            "cut",
+            "cortar",
+            "to cut",
+            {
+                  "english": {
+                        "base": "cut",
+                        "third": "cuts",
+                        "past": "cut",
+                        "pp": "cut",
+                        "ing": "cutting"
+                  }
+            }
+      ],
+      [
+            "dance",
+            "bailar",
+            "to dance"
+      ],
+      [
+            "deal",
+            "tratar",
+            "to deal with / to treat",
+            {
+                  "english": {
+                        "base": "deal with",
+                        "third": "deals with",
+                        "past": "dealt with",
+                        "pp": "dealt with",
+                        "ing": "dealing with"
+                  }
+            }
+      ],
+      [
+            "decide",
+            "decidir",
+            "to decide"
+      ],
+      [
+            "defend",
+            "defender",
+            "to defend",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "deliver",
+            "entregar",
+            "to deliver / to hand over"
+      ],
+      [
+            "demand",
+            "exigir",
+            "to demand / to require",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i",
+                  "yo": "exijo"
+            }
+      ],
+      [
+            "describe",
+            "describir",
+            "to describe",
+            {
+                  "participle": "descrito"
+            }
+      ],
+      [
+            "deserve",
+            "merecer",
+            "to deserve",
+            {
+                  "yo": "merezco"
+            }
+      ],
+      [
+            "design",
+            "diseñar",
+            "to design"
+      ],
+      [
+            "destroy",
+            "destruir",
+            "to destroy",
+            {
+                  "yPresent": true
+            }
+      ],
+      [
+            "develop",
+            "desarrollar",
+            "to develop"
+      ],
+      [
+            "die",
+            "morir",
+            "to die",
+            {
+                  "stemChange": "o-ue",
+                  "preteriteStemChange": "o-u",
+                  "gerundStemChange": "o-u",
+                  "participle": "muerto",
+                  "english": {
+                        "base": "die",
+                        "third": "dies",
+                        "past": "died",
+                        "pp": "died",
+                        "ing": "dying"
+                  }
+            }
+      ],
+      [
+            "direct",
+            "dirigir",
+            "to direct",
+            {
+                  "yo": "dirijo"
+            }
+      ],
+      [
+            "discover",
+            "descubrir",
+            "to discover",
+            {
+                  "participle": "descubierto"
+            }
+      ],
+      [
+            "discuss",
+            "discutir",
+            "to discuss / to argue"
+      ],
+      [
+            "divide",
+            "dividir",
+            "to divide"
+      ],
+      [
+            "draw",
+            "dibujar",
+            "to draw",
+            {
+                  "english": {
+                        "base": "draw",
+                        "third": "draws",
+                        "past": "drew",
+                        "pp": "drawn",
+                        "ing": "drawing"
+                  }
+            }
+      ],
+      [
+            "dream",
+            "soñar",
+            "to dream",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "dress",
+            "vestir",
+            "to dress",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "drink",
+            "beber",
+            "to drink",
+            {
+                  "english": {
+                        "base": "drink",
+                        "third": "drinks",
+                        "past": "drank",
+                        "pp": "drunk",
+                        "ing": "drinking"
+                  }
+            }
+      ],
+      [
+            "drive",
+            "manejar",
+            "to drive / to handle",
+            {
+                  "english": {
+                        "base": "drive",
+                        "third": "drives",
+                        "past": "drove",
+                        "pp": "driven",
+                        "ing": "driving"
+                  }
+            }
+      ],
+      [
+            "drop",
+            "dejar",
+            "to leave / to let / to drop"
+      ],
+      [
+            "earn",
+            "ganar",
+            "to earn / to win",
+            {
+                  "english": {
+                        "base": "earn",
+                        "third": "earns",
+                        "past": "earned",
+                        "pp": "earned",
+                        "ing": "earning"
+                  }
+            }
+      ],
+      [
+            "eat",
+            "comer",
+            "to eat",
+            {
+                  "english": {
+                        "base": "eat",
+                        "third": "eats",
+                        "past": "ate",
+                        "pp": "eaten",
+                        "ing": "eating"
+                  }
+            }
+      ],
+      [
+            "elect",
+            "elegir",
+            "to elect / to choose",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i",
+                  "yo": "elijo"
+            }
+      ],
+      [
+            "eliminate",
+            "eliminar",
+            "to eliminate"
+      ],
+      [
+            "enjoy",
+            "disfrutar",
+            "to enjoy"
+      ],
+      [
+            "enter",
+            "entrar",
+            "to enter"
+      ],
+      [
+            "escape",
+            "escapar",
+            "to escape"
+      ],
+      [
+            "establish",
+            "establecer",
+            "to establish",
+            {
+                  "yo": "establezco"
+            }
+      ],
+      [
+            "estimate",
+            "estimar",
+            "to estimate"
+      ],
+      [
+            "evaluate",
+            "evaluar",
+            "to evaluate",
+            {
+                  "present": [
+                        "evalúo",
+                        "evalúas",
+                        "evalúa",
+                        "evaluamos",
+                        "evalúan"
+                  ]
+            }
+      ],
+      [
+            "examine",
+            "examinar",
+            "to examine"
+      ],
+      [
+            "exist",
+            "existir",
+            "to exist"
+      ],
+      [
+            "expand",
+            "expandir",
+            "to expand"
+      ],
+      [
+            "expect",
+            "esperar",
+            "to hope / to wait / to expect"
+      ],
+      [
+            "explain",
+            "explicar",
+            "to explain"
+      ],
+      [
+            "explore",
+            "explorar",
+            "to explore"
+      ],
+      [
+            "express",
+            "expresar",
+            "to express"
+      ],
+      [
+            "fail",
+            "fallar",
+            "to fail"
+      ],
+      [
+            "fall",
+            "caer",
+            "to fall",
+            {
+                  "present": [
+                        "caigo",
+                        "caes",
+                        "cae",
+                        "caemos",
+                        "caen"
+                  ],
+                  "preterite": [
+                        "caí",
+                        "caíste",
+                        "cayó",
+                        "caímos",
+                        "cayeron"
+                  ],
+                  "gerund": "cayendo",
+                  "participle": "caído",
+                  "english": {
+                        "base": "fall",
+                        "third": "falls",
+                        "past": "fell",
+                        "pp": "fallen",
+                        "ing": "falling"
+                  }
+            }
+      ],
+      [
+            "feel",
+            "sentir",
+            "to feel",
+            {
+                  "stemChange": "e-ie",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i",
+                  "english": {
+                        "base": "feel",
+                        "third": "feels",
+                        "past": "felt",
+                        "pp": "felt",
+                        "ing": "feeling"
+                  }
+            }
+      ],
+      [
+            "fight",
+            "luchar",
+            "to fight"
+      ],
+      [
+            "fill",
+            "llenar",
+            "to fill"
+      ],
+      [
+            "find",
+            "encontrar",
+            "to find / to encounter",
+            {
+                  "stemChange": "o-ue",
+                  "english": {
+                        "base": "find",
+                        "third": "finds",
+                        "past": "found",
+                        "pp": "found",
+                        "ing": "finding"
+                  }
+            }
+      ],
+      [
+            "finish",
+            "terminar",
+            "to finish"
+      ],
+      [
+            "fix",
+            "arreglar",
+            "to fix / to arrange"
+      ],
+      [
+            "fly",
+            "volar",
+            "to fly",
+            {
+                  "stemChange": "o-ue",
+                  "english": {
+                        "base": "fly",
+                        "third": "flies",
+                        "past": "flew",
+                        "pp": "flown",
+                        "ing": "flying"
+                  }
+            }
+      ],
+      [
+            "follow",
+            "seguir",
+            "to follow / to continue",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i",
+                  "yo": "sigo"
+            }
+      ],
+      [
+            "force",
+            "forzar",
+            "to force",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "forget",
+            "olvidar",
+            "to forget",
+            {
+                  "english": {
+                        "base": "forget",
+                        "third": "forgets",
+                        "past": "forgot",
+                        "pp": "forgotten",
+                        "ing": "forgetting"
+                  }
+            }
+      ],
+      [
+            "forgive",
+            "perdonar",
+            "to forgive",
+            {
+                  "english": {
+                        "base": "forgive",
+                        "third": "forgives",
+                        "past": "forgave",
+                        "pp": "forgiven",
+                        "ing": "forgiving"
+                  }
+            }
+      ],
+      [
+            "form",
+            "formar",
+            "to form"
+      ],
+      [
+            "free",
+            "liberar",
+            "to free / to release"
+      ],
+      [
+            "gain",
+            "ganar",
+            "to gain / to win / to earn"
+      ],
+      [
+            "gather",
+            "reunir",
+            "to gather / to reunite",
+            {
+                  "present": [
+                        "reúno",
+                        "reúnes",
+                        "reúne",
+                        "reunimos",
+                        "reúnen"
+                  ]
+            }
+      ],
+      [
+            "get",
+            "obtener",
+            "to get / to obtain",
+            {
+                  "english": {
+                        "base": "get",
+                        "third": "gets",
+                        "past": "got",
+                        "pp": "gotten",
+                        "ing": "getting"
+                  }
+            }
+      ],
+      [
+            "get",
+            "conseguir",
+            "to get / to obtain",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i",
+                  "yo": "consigo",
+                  "english": {
+                        "base": "get",
+                        "third": "gets",
+                        "past": "got",
+                        "pp": "gotten",
+                        "ing": "getting"
+                  }
+            }
+      ],
+      [
+            "give",
+            "dar",
+            "to give",
+            {
+                  "english": {
+                        "base": "give",
+                        "third": "gives",
+                        "past": "gave",
+                        "pp": "given",
+                        "ing": "giving"
+                  }
+            }
+      ],
+      [
+            "go",
+            "ir",
+            "to go",
+            {
+                  "english": {
+                        "base": "go",
+                        "third": "goes",
+                        "past": "went",
+                        "pp": "gone",
+                        "ing": "going"
+                  }
+            }
+      ],
+      [
+            "go out",
+            "salir",
+            "to leave / to go out",
+            {
+                  "english": {
+                        "base": "go out",
+                        "third": "goes out",
+                        "past": "went out",
+                        "pp": "gone out",
+                        "ing": "going out"
+                  }
+            }
+      ],
+      [
+            "go up",
+            "subir",
+            "to go up / to climb"
+      ],
+      [
+            "go down",
+            "bajar",
+            "to go down / to lower"
+      ],
+      [
+            "govern",
+            "gobernar",
+            "to govern",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "grab",
+            "agarrar",
+            "to grab / to grasp"
+      ],
+      [
+            "grow",
+            "crecer",
+            "to grow",
+            {
+                  "yo": "crezco",
+                  "english": {
+                        "base": "grow",
+                        "third": "grows",
+                        "past": "grew",
+                        "pp": "grown",
+                        "ing": "growing"
+                  }
+            }
+      ],
+      [
+            "guess",
+            "adivinar",
+            "to guess"
+      ],
+      [
+            "happen",
+            "pasar",
+            "to happen / to pass"
+      ],
+      [
+            "happen",
+            "ocurrir",
+            "to occur / to happen"
+      ],
+      [
+            "hate",
+            "odiar",
+            "to hate"
+      ],
+      [
+            "have",
+            "tener",
+            "to have",
+            {
+                  "english": {
+                        "base": "have",
+                        "third": "has",
+                        "past": "had",
+                        "pp": "had",
+                        "ing": "having"
+                  }
+            }
+      ],
+      [
+            "hear",
+            "oír",
+            "to hear",
+            {
+                  "present": [
+                        "oigo",
+                        "oyes",
+                        "oye",
+                        "oímos",
+                        "oyen"
+                  ],
+                  "preterite": [
+                        "oí",
+                        "oíste",
+                        "oyó",
+                        "oímos",
+                        "oyeron"
+                  ],
+                  "imperfect": [
+                        "oía",
+                        "oías",
+                        "oía",
+                        "oíamos",
+                        "oían"
+                  ],
+                  "gerund": "oyendo",
+                  "participle": "oído",
+                  "english": {
+                        "base": "hear",
+                        "third": "hears",
+                        "past": "heard",
+                        "pp": "heard",
+                        "ing": "hearing"
+                  }
+            }
+      ],
+      [
+            "help",
+            "ayudar",
+            "to help"
+      ],
+      [
+            "hide",
+            "esconder",
+            "to hide",
+            {
+                  "english": {
+                        "base": "hide",
+                        "third": "hides",
+                        "past": "hid",
+                        "pp": "hidden",
+                        "ing": "hiding"
+                  }
+            }
+      ],
+      [
+            "hit",
+            "golpear",
+            "to hit / to strike",
+            {
+                  "english": {
+                        "base": "hit",
+                        "third": "hits",
+                        "past": "hit",
+                        "pp": "hit",
+                        "ing": "hitting"
+                  }
+            }
+      ],
+      [
+            "hold",
+            "sostener",
+            "to hold / to sustain",
+            {
+                  "present": [
+                        "sostengo",
+                        "sostienes",
+                        "sostiene",
+                        "sostenemos",
+                        "sostienen"
+                  ],
+                  "preterite": [
+                        "sostuve",
+                        "sostuviste",
+                        "sostuvo",
+                        "sostuvimos",
+                        "sostuvieron"
+                  ],
+                  "futureStem": "sostendr",
+                  "conditionalStem": "sostendr",
+                  "english": {
+                        "base": "hold",
+                        "third": "holds",
+                        "past": "held",
+                        "pp": "held",
+                        "ing": "holding"
+                  }
+            }
+      ],
+      [
+            "hope",
+            "esperar",
+            "to hope / to wait"
+      ],
+      [
+            "hunt",
+            "cazar",
+            "to hunt"
+      ],
+      [
+            "hurt",
+            "lastimar",
+            "to hurt"
+      ],
+      [
+            "identify",
+            "identificar",
+            "to identify"
+      ],
+      [
+            "imagine",
+            "imaginar",
+            "to imagine"
+      ],
+      [
+            "improve",
+            "mejorar",
+            "to improve"
+      ],
+      [
+            "include",
+            "incluir",
+            "to include",
+            {
+                  "yPresent": true
+            }
+      ],
+      [
+            "increase",
+            "aumentar",
+            "to increase"
+      ],
+      [
+            "indicate",
+            "indicar",
+            "to indicate"
+      ],
+      [
+            "influence",
+            "influir",
+            "to influence",
+            {
+                  "yPresent": true
+            }
+      ],
+      [
+            "inform",
+            "informar",
+            "to inform"
+      ],
+      [
+            "insist",
+            "insistir",
+            "to insist"
+      ],
+      [
+            "install",
+            "instalar",
+            "to install"
+      ],
+      [
+            "intend",
+            "intentar",
+            "to intend / to try"
+      ],
+      [
+            "introduce",
+            "introducir",
+            "to introduce",
+            {
+                  "yo": "introduzco",
+                  "preterite": [
+                        "introduje",
+                        "introdujiste",
+                        "introdujo",
+                        "introdujimos",
+                        "introdujeron"
+                  ]
+            }
+      ],
+      [
+            "invent",
+            "inventar",
+            "to invent"
+      ],
+      [
+            "invite",
+            "invitar",
+            "to invite"
+      ],
+      [
+            "join",
+            "unir",
+            "to join / to unite"
+      ],
+      [
+            "judge",
+            "juzgar",
+            "to judge"
+      ],
+      [
+            "jump",
+            "saltar",
+            "to jump"
+      ],
+      [
+            "keep",
+            "guardar",
+            "to keep / to save",
+            {
+                  "english": {
+                        "base": "keep",
+                        "third": "keeps",
+                        "past": "kept",
+                        "pp": "kept",
+                        "ing": "keeping"
+                  }
+            }
+      ],
+      [
+            "kill",
+            "matar",
+            "to kill"
+      ],
+      [
+            "kiss",
+            "besar",
+            "to kiss"
+      ],
+      [
+            "know",
+            "saber",
+            "to know",
+            {
+                  "english": {
+                        "base": "know",
+                        "third": "knows",
+                        "past": "knew",
+                        "pp": "known",
+                        "ing": "knowing"
+                  }
+            }
+      ],
+      [
+            "know",
+            "conocer",
+            "to know / to meet",
+            {
+                  "yo": "conozco",
+                  "english": {
+                        "base": "know",
+                        "third": "knows",
+                        "past": "knew",
+                        "pp": "known",
+                        "ing": "knowing"
+                  }
+            }
+      ],
+      [
+            "land",
+            "aterrizar",
+            "to land"
+      ],
+      [
+            "last",
+            "durar",
+            "to last"
+      ],
+      [
+            "laugh",
+            "reír",
+            "to laugh",
+            {
+                  "present": [
+                        "río",
+                        "ríes",
+                        "ríe",
+                        "reímos",
+                        "ríen"
+                  ],
+                  "preterite": [
+                        "reí",
+                        "reíste",
+                        "rió",
+                        "reímos",
+                        "rieron"
+                  ],
+                  "gerund": "riendo",
+                  "participle": "reído"
+            }
+      ],
+      [
+            "lead",
+            "liderar",
+            "to lead",
+            {
+                  "english": {
+                        "base": "lead",
+                        "third": "leads",
+                        "past": "led",
+                        "pp": "led",
+                        "ing": "leading"
+                  }
+            }
+      ],
+      [
+            "learn",
+            "aprender",
+            "to learn"
+      ],
+      [
+            "leave",
+            "dejar",
+            "to leave / to let"
+      ],
+      [
+            "leave",
+            "salir",
+            "to leave / to go out",
+            {
+                  "english": {
+                        "base": "leave",
+                        "third": "leaves",
+                        "past": "left",
+                        "pp": "left",
+                        "ing": "leaving"
+                  }
+            }
+      ],
+      [
+            "lend",
+            "prestar",
+            "to lend",
+            {
+                  "english": {
+                        "base": "lend",
+                        "third": "lends",
+                        "past": "lent",
+                        "pp": "lent",
+                        "ing": "lending"
+                  }
+            }
+      ],
+      [
+            "let",
+            "dejar",
+            "to let / to leave",
+            {
+                  "english": {
+                        "base": "let",
+                        "third": "lets",
+                        "past": "let",
+                        "pp": "let",
+                        "ing": "letting"
+                  }
+            }
+      ],
+      [
+            "lift",
+            "levantar",
+            "to lift / to raise"
+      ],
+      [
+            "light",
+            "encender",
+            "to light / to turn on",
+            {
+                  "stemChange": "e-ie",
+                  "english": {
+                        "base": "light",
+                        "third": "lights",
+                        "past": "lit",
+                        "pp": "lit",
+                        "ing": "lighting"
+                  }
+            }
+      ],
+      [
+            "listen",
+            "escuchar",
+            "to listen"
+      ],
+      [
+            "live",
+            "vivir",
+            "to live"
+      ],
+      [
+            "load",
+            "cargar",
+            "to load / to charge"
+      ],
+      [
+            "look",
+            "mirar",
+            "to look / to watch"
+      ],
+      [
+            "look for",
+            "buscar",
+            "to look for / to search"
+      ],
+      [
+            "lose",
+            "perder",
+            "to lose",
+            {
+                  "stemChange": "e-ie",
+                  "english": {
+                        "base": "lose",
+                        "third": "loses",
+                        "past": "lost",
+                        "pp": "lost",
+                        "ing": "losing"
+                  }
+            }
+      ],
+      [
+            "love",
+            "amar",
+            "to love"
+      ],
+      [
+            "lower",
+            "bajar",
+            "to lower / to go down"
+      ],
+      [
+            "maintain",
+            "mantener",
+            "to maintain / to keep",
+            {
+                  "present": [
+                        "mantengo",
+                        "mantienes",
+                        "mantiene",
+                        "mantenemos",
+                        "mantienen"
+                  ],
+                  "preterite": [
+                        "mantuve",
+                        "mantuviste",
+                        "mantuvo",
+                        "mantuvimos",
+                        "mantuvieron"
+                  ],
+                  "futureStem": "mantendr",
+                  "conditionalStem": "mantendr"
+            }
+      ],
+      [
+            "make",
+            "hacer",
+            "to make / to do",
+            {
+                  "english": {
+                        "base": "make",
+                        "third": "makes",
+                        "past": "made",
+                        "pp": "made",
+                        "ing": "making"
+                  }
+            }
+      ],
+      [
+            "manage",
+            "manejar",
+            "to manage / to handle"
+      ],
+      [
+            "mark",
+            "marcar",
+            "to mark"
+      ],
+      [
+            "marry",
+            "casar",
+            "to marry"
+      ],
+      [
+            "measure",
+            "medir",
+            "to measure",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "meet",
+            "conocer",
+            "to meet / to know",
+            {
+                  "yo": "conozco",
+                  "english": {
+                        "base": "meet",
+                        "third": "meets",
+                        "past": "met",
+                        "pp": "met",
+                        "ing": "meeting"
+                  }
+            }
+      ],
+      [
+            "mention",
+            "mencionar",
+            "to mention"
+      ],
+      [
+            "miss",
+            "extrañar",
+            "to miss"
+      ],
+      [
+            "move",
+            "mover",
+            "to move",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "name",
+            "nombrar",
+            "to name"
+      ],
+      [
+            "need",
+            "necesitar",
+            "to need"
+      ],
+      [
+            "negotiate",
+            "negociar",
+            "to negotiate"
+      ],
+      [
+            "notice",
+            "notar",
+            "to notice"
+      ],
+      [
+            "obey",
+            "obedecer",
+            "to obey",
+            {
+                  "yo": "obedezco"
+            }
+      ],
+      [
+            "obtain",
+            "obtener",
+            "to obtain",
+            {
+                  "present": [
+                        "obtengo",
+                        "obtienes",
+                        "obtiene",
+                        "obtenemos",
+                        "obtienen"
+                  ],
+                  "preterite": [
+                        "obtuve",
+                        "obtuviste",
+                        "obtuvo",
+                        "obtuvimos",
+                        "obtuvieron"
+                  ],
+                  "futureStem": "obtendr",
+                  "conditionalStem": "obtendr"
+            }
+      ],
+      [
+            "occur",
+            "ocurrir",
+            "to occur / to happen"
+      ],
+      [
+            "offer",
+            "ofrecer",
+            "to offer",
+            {
+                  "yo": "ofrezco"
+            }
+      ],
+      [
+            "open",
+            "abrir",
+            "to open",
+            {
+                  "participle": "abierto"
+            }
+      ],
+      [
+            "operate",
+            "operar",
+            "to operate"
+      ],
+      [
+            "order",
+            "pedir",
+            "to order / to ask for",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "organize",
+            "organizar",
+            "to organize"
+      ],
+      [
+            "own",
+            "poseer",
+            "to own / to possess",
+            {
+                  "gerund": "poseyendo"
+            }
+      ],
+      [
+            "paint",
+            "pintar",
+            "to paint"
+      ],
+      [
+            "park",
+            "estacionar",
+            "to park"
+      ],
+      [
+            "participate",
+            "participar",
+            "to participate"
+      ],
+      [
+            "pass",
+            "pasar",
+            "to pass / to happen"
+      ],
+      [
+            "pay",
+            "pagar",
+            "to pay",
+            {
+                  "english": {
+                        "base": "pay",
+                        "third": "pays",
+                        "past": "paid",
+                        "pp": "paid",
+                        "ing": "paying"
+                  }
+            }
+      ],
+      [
+            "permit",
+            "permitir",
+            "to permit / to allow"
+      ],
+      [
+            "plan",
+            "planear",
+            "to plan",
+            {
+                  "gerund": "planeando"
+            }
+      ],
+      [
+            "plant",
+            "plantar",
+            "to plant"
+      ],
+      [
+            "play",
+            "jugar",
+            "to play",
+            {
+                  "stemChange": "u-ue"
+            }
+      ],
+      [
+            "point",
+            "apuntar",
+            "to point / to aim"
+      ],
+      [
+            "possess",
+            "poseer",
+            "to possess / to own",
+            {
+                  "gerund": "poseyendo"
+            }
+      ],
+      [
+            "practice",
+            "practicar",
+            "to practice"
+      ],
+      [
+            "prefer",
+            "preferir",
+            "to prefer",
+            {
+                  "stemChange": "e-ie",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "prepare",
+            "preparar",
+            "to prepare"
+      ],
+      [
+            "present",
+            "presentar",
+            "to present"
+      ],
+      [
+            "preserve",
+            "conservar",
+            "to preserve / to conserve"
+      ],
+      [
+            "press",
+            "presionar",
+            "to press"
+      ],
+      [
+            "prevent",
+            "prevenir",
+            "to prevent",
+            {
+                  "present": [
+                        "prevengo",
+                        "previenes",
+                        "previene",
+                        "prevenimos",
+                        "previenen"
+                  ],
+                  "preterite": [
+                        "previne",
+                        "previniste",
+                        "previno",
+                        "previnimos",
+                        "previnieron"
+                  ],
+                  "futureStem": "prevendr",
+                  "conditionalStem": "prevendr",
+                  "gerund": "previniendo"
+            }
+      ],
+      [
+            "print",
+            "imprimir",
+            "to print"
+      ],
+      [
+            "produce",
+            "producir",
+            "to produce",
+            {
+                  "yo": "produzco",
+                  "preterite": [
+                        "produje",
+                        "produjiste",
+                        "produjo",
+                        "produjimos",
+                        "produjeron"
+                  ]
+            }
+      ],
+      [
+            "promise",
+            "prometer",
+            "to promise"
+      ],
+      [
+            "protect",
+            "proteger",
+            "to protect",
+            {
+                  "yo": "protejo"
+            }
+      ],
+      [
+            "prove",
+            "probar",
+            "to prove / to try",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "provide",
+            "proveer",
+            "to provide",
+            {
+                  "gerund": "proveyendo"
+            }
+      ],
+      [
+            "publish",
+            "publicar",
+            "to publish"
+      ],
+      [
+            "pull",
+            "jalar",
+            "to pull"
+      ],
+      [
+            "push",
+            "empujar",
+            "to push"
+      ],
+      [
+            "put",
+            "poner",
+            "to put / to place",
+            {
+                  "english": {
+                        "base": "put",
+                        "third": "puts",
+                        "past": "put",
+                        "pp": "put",
+                        "ing": "putting"
+                  }
+            }
+      ],
+      [
+            "put in",
+            "meter",
+            "to put in / to insert",
+            {
+                  "english": {
+                        "base": "put in",
+                        "third": "puts in",
+                        "past": "put in",
+                        "pp": "put in",
+                        "ing": "putting in"
+                  }
+            }
+      ],
+      [
+            "raise",
+            "levantar",
+            "to raise / to lift"
+      ],
+      [
+            "reach",
+            "alcanzar",
+            "to reach"
+      ],
+      [
+            "read",
+            "leer",
+            "to read",
+            {
+                  "gerund": "leyendo",
+                  "english": {
+                        "base": "read",
+                        "third": "reads",
+                        "past": "read",
+                        "pp": "read",
+                        "ing": "reading"
+                  }
+            }
+      ],
+      [
+            "realize",
+            "realizar",
+            "to realize / to carry out"
+      ],
+      [
+            "receive",
+            "recibir",
+            "to receive"
+      ],
+      [
+            "recognize",
+            "reconocer",
+            "to recognize",
+            {
+                  "yo": "reconozco"
+            }
+      ],
+      [
+            "recommend",
+            "recomendar",
+            "to recommend",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "record",
+            "grabar",
+            "to record"
+      ],
+      [
+            "reduce",
+            "reducir",
+            "to reduce",
+            {
+                  "yo": "reduzco",
+                  "preterite": [
+                        "reduje",
+                        "redujiste",
+                        "redujo",
+                        "redujimos",
+                        "redujeron"
+                  ]
+            }
+      ],
+      [
+            "refuse",
+            "rechazar",
+            "to reject / to refuse"
+      ],
+      [
+            "remember",
+            "recordar",
+            "to remember",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "remove",
+            "quitar",
+            "to remove / to take away"
+      ],
+      [
+            "rent",
+            "alquilar",
+            "to rent"
+      ],
+      [
+            "repair",
+            "reparar",
+            "to repair"
+      ],
+      [
+            "repeat",
+            "repetir",
+            "to repeat",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "replace",
+            "reemplazar",
+            "to replace"
+      ],
+      [
+            "reply",
+            "responder",
+            "to reply / to respond"
+      ],
+      [
+            "rescue",
+            "rescatar",
+            "to rescue"
+      ],
+      [
+            "resolve",
+            "resolver",
+            "to resolve / to solve",
+            {
+                  "stemChange": "o-ue",
+                  "participle": "resuelto"
+            }
+      ],
+      [
+            "respect",
+            "respetar",
+            "to respect"
+      ],
+      [
+            "rest",
+            "descansar",
+            "to rest"
+      ],
+      [
+            "result",
+            "resultar",
+            "to result"
+      ],
+      [
+            "return",
+            "regresar",
+            "to return / to come back"
+      ],
+      [
+            "return",
+            "devolver",
+            "to return / to give back",
+            {
+                  "stemChange": "o-ue",
+                  "participle": "devuelto"
+            }
+      ],
+      [
+            "return",
+            "volver",
+            "to return / to come back",
+            {
+                  "stemChange": "o-ue",
+                  "participle": "vuelto"
+            }
+      ],
+      [
+            "review",
+            "revisar",
+            "to review / to check"
+      ],
+      [
+            "ride",
+            "montar",
+            "to ride",
+            {
+                  "english": {
+                        "base": "ride",
+                        "third": "rides",
+                        "past": "rode",
+                        "pp": "ridden",
+                        "ing": "riding"
+                  }
+            }
+      ],
+      [
+            "rise",
+            "subir",
+            "to rise / to go up",
+            {
+                  "english": {
+                        "base": "rise",
+                        "third": "rises",
+                        "past": "rose",
+                        "pp": "risen",
+                        "ing": "rising"
+                  }
+            }
+      ],
+      [
+            "rob",
+            "robar",
+            "to rob / to steal"
+      ],
+      [
+            "run",
+            "correr",
+            "to run",
+            {
+                  "english": {
+                        "base": "run",
+                        "third": "runs",
+                        "past": "ran",
+                        "pp": "run",
+                        "ing": "running"
+                  }
+            }
+      ],
+      [
+            "save",
+            "guardar",
+            "to save / to keep"
+      ],
+      [
+            "save",
+            "ahorrar",
+            "to save money"
+      ],
+      [
+            "say",
+            "decir",
+            "to say / to tell",
+            {
+                  "english": {
+                        "base": "say",
+                        "third": "says",
+                        "past": "said",
+                        "pp": "said",
+                        "ing": "saying"
+                  }
+            }
+      ],
+      [
+            "search",
+            "buscar",
+            "to search / to look for"
+      ],
+      [
+            "see",
+            "ver",
+            "to see / to watch",
+            {
+                  "english": {
+                        "base": "see",
+                        "third": "sees",
+                        "past": "saw",
+                        "pp": "seen",
+                        "ing": "seeing"
+                  }
+            }
+      ],
+      [
+            "seek",
+            "buscar",
+            "to seek / to search",
+            {
+                  "english": {
+                        "base": "seek",
+                        "third": "seeks",
+                        "past": "sought",
+                        "pp": "sought",
+                        "ing": "seeking"
+                  }
+            }
+      ],
+      [
+            "seem",
+            "parecer",
+            "to seem / to appear",
+            {
+                  "yo": "parezco"
+            }
+      ],
+      [
+            "sell",
+            "vender",
+            "to sell",
+            {
+                  "english": {
+                        "base": "sell",
+                        "third": "sells",
+                        "past": "sold",
+                        "pp": "sold",
+                        "ing": "selling"
+                  }
+            }
+      ],
+      [
+            "send",
+            "enviar",
+            "to send",
+            {
+                  "present": [
+                        "envío",
+                        "envías",
+                        "envía",
+                        "enviamos",
+                        "envían"
+                  ]
+            }
+      ],
+      [
+            "send",
+            "mandar",
+            "to send / to command"
+      ],
+      [
+            "separate",
+            "separar",
+            "to separate"
+      ],
+      [
+            "serve",
+            "servir",
+            "to serve",
+            {
+                  "stemChange": "e-i",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "share",
+            "compartir",
+            "to share"
+      ],
+      [
+            "shine",
+            "brillar",
+            "to shine"
+      ],
+      [
+            "show",
+            "mostrar",
+            "to show",
+            {
+                  "stemChange": "o-ue",
+                  "english": {
+                        "base": "show",
+                        "third": "shows",
+                        "past": "showed",
+                        "pp": "shown",
+                        "ing": "showing"
+                  }
+            }
+      ],
+      [
+            "shut",
+            "cerrar",
+            "to close / to shut",
+            {
+                  "stemChange": "e-ie",
+                  "english": {
+                        "base": "shut",
+                        "third": "shuts",
+                        "past": "shut",
+                        "pp": "shut",
+                        "ing": "shutting"
+                  }
+            }
+      ],
+      [
+            "sign",
+            "firmar",
+            "to sign"
+      ],
+      [
+            "sing",
+            "cantar",
+            "to sing",
+            {
+                  "english": {
+                        "base": "sing",
+                        "third": "sings",
+                        "past": "sang",
+                        "pp": "sung",
+                        "ing": "singing"
+                  }
+            }
+      ],
+      [
+            "sleep",
+            "dormir",
+            "to sleep",
+            {
+                  "stemChange": "o-ue",
+                  "preteriteStemChange": "o-u",
+                  "gerundStemChange": "o-u",
+                  "english": {
+                        "base": "sleep",
+                        "third": "sleeps",
+                        "past": "slept",
+                        "pp": "slept",
+                        "ing": "sleeping"
+                  }
+            }
+      ],
+      [
+            "smell",
+            "oler",
+            "to smell",
+            {
+                  "present": [
+                        "huelo",
+                        "hueles",
+                        "huele",
+                        "olemos",
+                        "huelen"
+                  ],
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "smile",
+            "sonreír",
+            "to smile",
+            {
+                  "present": [
+                        "sonrío",
+                        "sonríes",
+                        "sonríe",
+                        "sonreímos",
+                        "sonríen"
+                  ],
+                  "preterite": [
+                        "sonreí",
+                        "sonreíste",
+                        "sonrió",
+                        "sonreímos",
+                        "sonrieron"
+                  ],
+                  "gerund": "sonriendo",
+                  "participle": "sonreído"
+            }
+      ],
+      [
+            "solve",
+            "resolver",
+            "to solve / to resolve",
+            {
+                  "stemChange": "o-ue",
+                  "participle": "resuelto"
+            }
+      ],
+      [
+            "sound",
+            "sonar",
+            "to sound",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "speak",
+            "hablar",
+            "to speak / to talk",
+            {
+                  "english": {
+                        "base": "speak",
+                        "third": "speaks",
+                        "past": "spoke",
+                        "pp": "spoken",
+                        "ing": "speaking"
+                  }
+            }
+      ],
+      [
+            "spend",
+            "gastar",
+            "to spend",
+            {
+                  "english": {
+                        "base": "spend",
+                        "third": "spends",
+                        "past": "spent",
+                        "pp": "spent",
+                        "ing": "spending"
+                  }
+            }
+      ],
+      [
+            "stand",
+            "parar",
+            "to stand / to stop"
+      ],
+      [
+            "start",
+            "empezar",
+            "to start / to begin",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "start",
+            "iniciar",
+            "to start / to initiate"
+      ],
+      [
+            "stay",
+            "permanecer",
+            "to remain / to stay",
+            {
+                  "yo": "permanezco"
+            }
+      ],
+      [
+            "steal",
+            "robar",
+            "to steal / to rob",
+            {
+                  "english": {
+                        "base": "steal",
+                        "third": "steals",
+                        "past": "stole",
+                        "pp": "stolen",
+                        "ing": "stealing"
+                  }
+            }
+      ],
+      [
+            "stop",
+            "parar",
+            "to stop"
+      ],
+      [
+            "study",
+            "estudiar",
+            "to study"
+      ],
+      [
+            "suffer",
+            "sufrir",
+            "to suffer"
+      ],
+      [
+            "suggest",
+            "sugerir",
+            "to suggest",
+            {
+                  "stemChange": "e-ie",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "support",
+            "apoyar",
+            "to support"
+      ],
+      [
+            "swim",
+            "nadar",
+            "to swim",
+            {
+                  "english": {
+                        "base": "swim",
+                        "third": "swims",
+                        "past": "swam",
+                        "pp": "swum",
+                        "ing": "swimming"
+                  }
+            }
+      ],
+      [
+            "take",
+            "tomar",
+            "to take / to drink",
+            {
+                  "english": {
+                        "base": "take",
+                        "third": "takes",
+                        "past": "took",
+                        "pp": "taken",
+                        "ing": "taking"
+                  }
+            }
+      ],
+      [
+            "talk",
+            "hablar",
+            "to talk / to speak"
+      ],
+      [
+            "teach",
+            "enseñar",
+            "to teach",
+            {
+                  "english": {
+                        "base": "teach",
+                        "third": "teaches",
+                        "past": "taught",
+                        "pp": "taught",
+                        "ing": "teaching"
+                  }
+            }
+      ],
+      [
+            "tell",
+            "decir",
+            "to tell / to say",
+            {
+                  "english": {
+                        "base": "tell",
+                        "third": "tells",
+                        "past": "told",
+                        "pp": "told",
+                        "ing": "telling"
+                  }
+            }
+      ],
+      [
+            "thank",
+            "agradecer",
+            "to thank",
+            {
+                  "yo": "agradezco"
+            }
+      ],
+      [
+            "think",
+            "pensar",
+            "to think",
+            {
+                  "stemChange": "e-ie",
+                  "english": {
+                        "base": "think",
+                        "third": "thinks",
+                        "past": "thought",
+                        "pp": "thought",
+                        "ing": "thinking"
+                  }
+            }
+      ],
+      [
+            "throw",
+            "lanzar",
+            "to throw",
+            {
+                  "english": {
+                        "base": "throw",
+                        "third": "throws",
+                        "past": "threw",
+                        "pp": "thrown",
+                        "ing": "throwing"
+                  }
+            }
+      ],
+      [
+            "touch",
+            "tocar",
+            "to touch"
+      ],
+      [
+            "translate",
+            "traducir",
+            "to translate",
+            {
+                  "yo": "traduzco",
+                  "preterite": [
+                        "traduje",
+                        "tradujiste",
+                        "tradujo",
+                        "tradujimos",
+                        "tradujeron"
+                  ]
+            }
+      ],
+      [
+            "travel",
+            "viajar",
+            "to travel"
+      ],
+      [
+            "treat",
+            "tratar",
+            "to treat / to deal with"
+      ],
+      [
+            "try",
+            "intentar",
+            "to try / to attempt"
+      ],
+      [
+            "try",
+            "probar",
+            "to try / to test / to taste",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "turn",
+            "girar",
+            "to turn"
+      ],
+      [
+            "turn off",
+            "apagar",
+            "to turn off"
+      ],
+      [
+            "turn on",
+            "encender",
+            "to turn on / to light",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "understand",
+            "entender",
+            "to understand",
+            {
+                  "stemChange": "e-ie",
+                  "english": {
+                        "base": "understand",
+                        "third": "understands",
+                        "past": "understood",
+                        "pp": "understood",
+                        "ing": "understanding"
+                  }
+            }
+      ],
+      [
+            "unite",
+            "unir",
+            "to unite / to join"
+      ],
+      [
+            "use",
+            "usar",
+            "to use"
+      ],
+      [
+            "use",
+            "utilizar",
+            "to use / to utilize"
+      ],
+      [
+            "visit",
+            "visitar",
+            "to visit"
+      ],
+      [
+            "vote",
+            "votar",
+            "to vote"
+      ],
+      [
+            "wait",
+            "esperar",
+            "to wait / to hope"
+      ],
+      [
+            "wake",
+            "despertar",
+            "to wake",
+            {
+                  "stemChange": "e-ie",
+                  "english": {
+                        "base": "wake",
+                        "third": "wakes",
+                        "past": "woke",
+                        "pp": "woken",
+                        "ing": "waking"
+                  }
+            }
+      ],
+      [
+            "walk",
+            "caminar",
+            "to walk"
+      ],
+      [
+            "want",
+            "querer",
+            "to want",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "wash",
+            "lavar",
+            "to wash"
+      ],
+      [
+            "watch",
+            "mirar",
+            "to watch / to look"
+      ],
+      [
+            "win",
+            "ganar",
+            "to win / to earn",
+            {
+                  "english": {
+                        "base": "win",
+                        "third": "wins",
+                        "past": "won",
+                        "pp": "won",
+                        "ing": "winning"
+                  }
+            }
+      ],
+      [
+            "wish",
+            "desear",
+            "to wish / to desire"
+      ],
+      [
+            "work",
+            "trabajar",
+            "to work"
+      ],
+      [
+            "worry",
+            "preocupar",
+            "to worry"
+      ],
+      [
+            "write",
+            "escribir",
+            "to write",
+            {
+                  "participle": "escrito",
+                  "english": {
+                        "base": "write",
+                        "third": "writes",
+                        "past": "wrote",
+                        "pp": "written",
+                        "ing": "writing"
+                  }
+            }
+      ],
+      [
+            "yell",
+            "gritar",
+            "to yell / to shout"
+      ],
+      [
+            "absorb",
+            "absorber",
+            "to absorb"
+      ],
+      [
+            "abuse",
+            "abusar",
+            "to abuse"
+      ],
+      [
+            "accelerate",
+            "acelerar",
+            "to accelerate"
+      ],
+      [
+            "access",
+            "acceder",
+            "to access"
+      ],
+      [
+            "accuse",
+            "acusar",
+            "to accuse"
+      ],
+      [
+            "adapt",
+            "adaptar",
+            "to adapt"
+      ],
+      [
+            "administer",
+            "administrar",
+            "to administer / to manage"
+      ],
+      [
+            "adopt",
+            "adoptar",
+            "to adopt"
+      ],
+      [
+            "advance",
+            "avanzar",
+            "to advance"
+      ],
+      [
+            "advertise",
+            "anunciar",
+            "to advertise / to announce"
+      ],
+      [
+            "analyze",
+            "analizar",
+            "to analyze"
+      ],
+      [
+            "applaud",
+            "aplaudir",
+            "to applaud"
+      ],
+      [
+            "appreciate",
+            "apreciar",
+            "to appreciate"
+      ],
+      [
+            "approach",
+            "acercar",
+            "to approach / to bring closer"
+      ],
+      [
+            "arrest",
+            "arrestar",
+            "to arrest"
+      ],
+      [
+            "assign",
+            "asignar",
+            "to assign"
+      ],
+      [
+            "assume",
+            "asumir",
+            "to assume"
+      ],
+      [
+            "attach",
+            "adjuntar",
+            "to attach"
+      ],
+      [
+            "attract",
+            "atraer",
+            "to attract",
+            {
+                  "present": [
+                        "atraigo",
+                        "atraes",
+                        "atrae",
+                        "atraemos",
+                        "atraen"
+                  ],
+                  "preterite": [
+                        "atraje",
+                        "atrajiste",
+                        "atrajo",
+                        "atrajimos",
+                        "atrajeron"
+                  ],
+                  "gerund": "atrayendo"
+            }
+      ],
+      [
+            "authorize",
+            "autorizar",
+            "to authorize"
+      ],
+      [
+            "avoid",
+            "evadir",
+            "to evade / to avoid"
+      ],
+      [
+            "back",
+            "respaldar",
+            "to back / to support"
+      ],
+      [
+            "bend",
+            "doblar",
+            "to bend / to fold",
+            {
+                  "english": {
+                        "base": "bend",
+                        "third": "bends",
+                        "past": "bent",
+                        "pp": "bent",
+                        "ing": "bending"
+                  }
+            }
+      ],
+      [
+            "benefit",
+            "beneficiar",
+            "to benefit"
+      ],
+      [
+            "bite",
+            "picar",
+            "to bite / to sting"
+      ],
+      [
+            "block",
+            "bloquear",
+            "to block"
+      ],
+      [
+            "book",
+            "reservar",
+            "to reserve / to book"
+      ],
+      [
+            "border",
+            "bordear",
+            "to border"
+      ],
+      [
+            "bother",
+            "molestar",
+            "to bother"
+      ],
+      [
+            "broadcast",
+            "transmitir",
+            "to broadcast / to transmit"
+      ],
+      [
+            "bury",
+            "enterrar",
+            "to bury",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "camp",
+            "acampar",
+            "to camp"
+      ],
+      [
+            "capture",
+            "captar",
+            "to capture / to grasp"
+      ],
+      [
+            "care for",
+            "cuidar",
+            "to care for / to take care of"
+      ],
+      [
+            "celebrate",
+            "festejar",
+            "to celebrate"
+      ],
+      [
+            "challenge",
+            "desafiar",
+            "to challenge"
+      ],
+      [
+            "chat",
+            "charlar",
+            "to chat"
+      ],
+      [
+            "cheat",
+            "engañar",
+            "to cheat / to deceive"
+      ],
+      [
+            "classify",
+            "clasificar",
+            "to classify"
+      ],
+      [
+            "cooperate",
+            "cooperar",
+            "to cooperate"
+      ],
+      [
+            "coordinate",
+            "coordinar",
+            "to coordinate"
+      ],
+      [
+            "damage",
+            "dañar",
+            "to damage"
+      ],
+      [
+            "date",
+            "fechar",
+            "to date"
+      ],
+      [
+            "debate",
+            "debatir",
+            "to debate"
+      ],
+      [
+            "decorate",
+            "decorar",
+            "to decorate"
+      ],
+      [
+            "delay",
+            "demorar",
+            "to delay"
+      ],
+      [
+            "deny",
+            "negar",
+            "to deny",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "depend",
+            "depender",
+            "to depend"
+      ],
+      [
+            "deposit",
+            "depositar",
+            "to deposit"
+      ],
+      [
+            "detect",
+            "detectar",
+            "to detect"
+      ],
+      [
+            "determine",
+            "determinar",
+            "to determine"
+      ],
+      [
+            "download",
+            "descargar",
+            "to download"
+      ],
+      [
+            "drag",
+            "arrastrar",
+            "to drag"
+      ],
+      [
+            "edit",
+            "editar",
+            "to edit"
+      ],
+      [
+            "educate",
+            "educar",
+            "to educate"
+      ],
+      [
+            "embrace",
+            "abrazar",
+            "to embrace / to hug"
+      ],
+      [
+            "employ",
+            "emplear",
+            "to employ / to use"
+      ],
+      [
+            "enable",
+            "habilitar",
+            "to enable"
+      ],
+      [
+            "encourage",
+            "animar",
+            "to encourage"
+      ],
+      [
+            "end",
+            "acabar",
+            "to end / to finish"
+      ],
+      [
+            "enforce",
+            "hacer cumplir",
+            "to enforce",
+            {
+                  "english": {
+                        "base": "enforce",
+                        "third": "enforces",
+                        "past": "enforced",
+                        "pp": "enforced",
+                        "ing": "enforcing"
+                  }
+            }
+      ],
+      [
+            "enter",
+            "ingresar",
+            "to enter"
+      ],
+      [
+            "equip",
+            "equipar",
+            "to equip"
+      ],
+      [
+            "erase",
+            "borrar",
+            "to erase / to delete"
+      ],
+      [
+            "exchange",
+            "intercambiar",
+            "to exchange"
+      ],
+      [
+            "excuse",
+            "excusar",
+            "to excuse"
+      ],
+      [
+            "exercise",
+            "ejercitar",
+            "to exercise"
+      ],
+      [
+            "experience",
+            "experimentar",
+            "to experience"
+      ],
+      [
+            "export",
+            "exportar",
+            "to export"
+      ],
+      [
+            "face",
+            "enfrentar",
+            "to face"
+      ],
+      [
+            "feed",
+            "alimentar",
+            "to feed",
+            {
+                  "english": {
+                        "base": "feed",
+                        "third": "feeds",
+                        "past": "fed",
+                        "pp": "fed",
+                        "ing": "feeding"
+                  }
+            }
+      ],
+      [
+            "file",
+            "archivar",
+            "to file / to archive"
+      ],
+      [
+            "finance",
+            "financiar",
+            "to finance"
+      ],
+      [
+            "fit",
+            "encajar",
+            "to fit"
+      ],
+      [
+            "fold",
+            "doblar",
+            "to fold / to bend"
+      ],
+      [
+            "found",
+            "fundar",
+            "to found"
+      ],
+      [
+            "freeze",
+            "congelar",
+            "to freeze",
+            {
+                  "english": {
+                        "base": "freeze",
+                        "third": "freezes",
+                        "past": "froze",
+                        "pp": "frozen",
+                        "ing": "freezing"
+                  }
+            }
+      ],
+      [
+            "function",
+            "funcionar",
+            "to function / to work"
+      ],
+      [
+            "generate",
+            "generar",
+            "to generate"
+      ],
+      [
+            "graduate",
+            "graduar",
+            "to graduate"
+      ],
+      [
+            "guarantee",
+            "garantizar",
+            "to guarantee"
+      ],
+      [
+            "guide",
+            "guiar",
+            "to guide",
+            {
+                  "present": [
+                        "guío",
+                        "guías",
+                        "guía",
+                        "guiamos",
+                        "guían"
+                  ]
+            }
+      ],
+      [
+            "handle",
+            "manejar",
+            "to handle / to manage"
+      ],
+      [
+            "honor",
+            "honrar",
+            "to honor"
+      ],
+      [
+            "ignore",
+            "ignorar",
+            "to ignore"
+      ],
+      [
+            "import",
+            "importar",
+            "to import / to matter"
+      ],
+      [
+            "impress",
+            "impresionar",
+            "to impress"
+      ],
+      [
+            "insert",
+            "insertar",
+            "to insert"
+      ],
+      [
+            "inspect",
+            "inspeccionar",
+            "to inspect"
+      ],
+      [
+            "integrate",
+            "integrar",
+            "to integrate"
+      ],
+      [
+            "interview",
+            "entrevistar",
+            "to interview"
+      ],
+      [
+            "invest",
+            "invertir",
+            "to invest",
+            {
+                  "stemChange": "e-ie"
+            }
+      ],
+      [
+            "investigate",
+            "investigar",
+            "to investigate"
+      ],
+      [
+            "issue",
+            "emitir",
+            "to issue / to emit"
+      ],
+      [
+            "land",
+            "desembarcar",
+            "to land / to disembark"
+      ],
+      [
+            "limit",
+            "limitar",
+            "to limit"
+      ],
+      [
+            "link",
+            "vincular",
+            "to link"
+      ],
+      [
+            "locate",
+            "ubicar",
+            "to locate"
+      ],
+      [
+            "lock",
+            "cerrar con llave",
+            "to lock",
+            {
+                  "english": {
+                        "base": "lock",
+                        "third": "locks",
+                        "past": "locked",
+                        "pp": "locked",
+                        "ing": "locking"
+                  }
+            }
+      ],
+      [
+            "mail",
+            "enviar",
+            "to mail / to send",
+            {
+                  "present": [
+                        "envío",
+                        "envías",
+                        "envía",
+                        "enviamos",
+                        "envían"
+                  ]
+            }
+      ],
+      [
+            "manufacture",
+            "fabricar",
+            "to manufacture"
+      ],
+      [
+            "match",
+            "coincidir",
+            "to match / to coincide"
+      ],
+      [
+            "mix",
+            "mezclar",
+            "to mix"
+      ],
+      [
+            "monitor",
+            "monitorear",
+            "to monitor"
+      ],
+      [
+            "negotiate",
+            "tratar",
+            "to negotiate / to deal with"
+      ],
+      [
+            "observe",
+            "observar",
+            "to observe"
+      ],
+      [
+            "occupy",
+            "ocupar",
+            "to occupy"
+      ],
+      [
+            "oppose",
+            "oponer",
+            "to oppose",
+            {
+                  "present": [
+                        "opongo",
+                        "opones",
+                        "opone",
+                        "oponemos",
+                        "oponen"
+                  ],
+                  "preterite": [
+                        "opuse",
+                        "opusiste",
+                        "opuso",
+                        "opusimos",
+                        "opusieron"
+                  ],
+                  "futureStem": "opondr",
+                  "conditionalStem": "opondr",
+                  "participle": "opuesto"
+            }
+      ],
+      [
+            "pack",
+            "empacar",
+            "to pack"
+      ],
+      [
+            "park",
+            "aparcar",
+            "to park"
+      ],
+      [
+            "perform",
+            "realizar",
+            "to perform / to carry out"
+      ],
+      [
+            "photograph",
+            "fotografiar",
+            "to photograph",
+            {
+                  "present": [
+                        "fotografío",
+                        "fotografías",
+                        "fotografía",
+                        "fotografiamos",
+                        "fotografían"
+                  ]
+            }
+      ],
+      [
+            "pick",
+            "recoger",
+            "to pick up / to collect",
+            {
+                  "yo": "recojo"
+            }
+      ],
+      [
+            "polish",
+            "pulir",
+            "to polish"
+      ],
+      [
+            "post",
+            "publicar",
+            "to post / to publish"
+      ],
+      [
+            "pour",
+            "verter",
+            "to pour",
+            {
+                  "stemChange": "e-ie",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "predict",
+            "predecir",
+            "to predict",
+            {
+                  "present": [
+                        "predigo",
+                        "predices",
+                        "predice",
+                        "predecimos",
+                        "predicen"
+                  ],
+                  "preterite": [
+                        "predije",
+                        "predijiste",
+                        "predijo",
+                        "predijimos",
+                        "predijeron"
+                  ],
+                  "futureStem": "predir",
+                  "conditionalStem": "predir",
+                  "gerund": "prediciendo",
+                  "participle": "predicho"
+            }
+      ],
+      [
+            "process",
+            "procesar",
+            "to process"
+      ],
+      [
+            "program",
+            "programar",
+            "to program"
+      ],
+      [
+            "project",
+            "proyectar",
+            "to project"
+      ],
+      [
+            "purchase",
+            "comprar",
+            "to purchase / to buy"
+      ],
+      [
+            "question",
+            "cuestionar",
+            "to question"
+      ],
+      [
+            "rate",
+            "calificar",
+            "to rate / to grade"
+      ],
+      [
+            "recommend",
+            "aconsejar",
+            "to recommend / to advise"
+      ],
+      [
+            "recover",
+            "recuperar",
+            "to recover"
+      ],
+      [
+            "register",
+            "registrar",
+            "to register"
+      ],
+      [
+            "relate",
+            "relacionar",
+            "to relate"
+      ],
+      [
+            "release",
+            "liberar",
+            "to release / to free"
+      ],
+      [
+            "rely",
+            "depender",
+            "to rely / to depend"
+      ],
+      [
+            "remain",
+            "permanecer",
+            "to remain",
+            {
+                  "yo": "permanezco"
+            }
+      ],
+      [
+            "renew",
+            "renovar",
+            "to renew",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "report",
+            "reportar",
+            "to report"
+      ],
+      [
+            "represent",
+            "representar",
+            "to represent"
+      ],
+      [
+            "request",
+            "solicitar",
+            "to request"
+      ],
+      [
+            "require",
+            "requerir",
+            "to require",
+            {
+                  "stemChange": "e-ie",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "research",
+            "investigar",
+            "to research / to investigate"
+      ],
+      [
+            "reserve",
+            "reservar",
+            "to reserve / to book"
+      ],
+      [
+            "resist",
+            "resistir",
+            "to resist"
+      ],
+      [
+            "respond",
+            "responder",
+            "to respond / to answer"
+      ],
+      [
+            "retire",
+            "retirar",
+            "to retire / to remove"
+      ],
+      [
+            "risk",
+            "arriesgar",
+            "to risk"
+      ],
+      [
+            "roll",
+            "rodar",
+            "to roll",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "satisfy",
+            "satisfacer",
+            "to satisfy",
+            {
+                  "present": [
+                        "satisfago",
+                        "satisfaces",
+                        "satisface",
+                        "satisfacemos",
+                        "satisfacen"
+                  ],
+                  "preterite": [
+                        "satisfice",
+                        "satisficiste",
+                        "satisfizo",
+                        "satisficimos",
+                        "satisficieron"
+                  ],
+                  "futureStem": "satisfar",
+                  "conditionalStem": "satisfar",
+                  "participle": "satisfecho"
+            }
+      ],
+      [
+            "scan",
+            "escanear",
+            "to scan"
+      ],
+      [
+            "schedule",
+            "programar",
+            "to schedule / to program"
+      ],
+      [
+            "select",
+            "seleccionar",
+            "to select"
+      ],
+      [
+            "settle",
+            "resolver",
+            "to settle / to resolve",
+            {
+                  "stemChange": "o-ue",
+                  "participle": "resuelto"
+            }
+      ],
+      [
+            "ship",
+            "enviar",
+            "to ship / to send",
+            {
+                  "present": [
+                        "envío",
+                        "envías",
+                        "envía",
+                        "enviamos",
+                        "envían"
+                  ]
+            }
+      ],
+      [
+            "shop",
+            "comprar",
+            "to shop / to buy"
+      ],
+      [
+            "signal",
+            "señalar",
+            "to signal / to point out"
+      ],
+      [
+            "simplify",
+            "simplificar",
+            "to simplify"
+      ],
+      [
+            "skip",
+            "saltar",
+            "to skip / to jump"
+      ],
+      [
+            "sort",
+            "ordenar",
+            "to sort / to order"
+      ],
+      [
+            "specify",
+            "especificar",
+            "to specify"
+      ],
+      [
+            "spell",
+            "deletrear",
+            "to spell"
+      ],
+      [
+            "sponsor",
+            "patrocinar",
+            "to sponsor"
+      ],
+      [
+            "spread",
+            "extender",
+            "to spread / to extend",
+            {
+                  "stemChange": "e-ie",
+                  "english": {
+                        "base": "spread",
+                        "third": "spreads",
+                        "past": "spread",
+                        "pp": "spread",
+                        "ing": "spreading"
+                  }
+            }
+      ],
+      [
+            "store",
+            "almacenar",
+            "to store"
+      ],
+      [
+            "strengthen",
+            "fortalecer",
+            "to strengthen",
+            {
+                  "yo": "fortalezco"
+            }
+      ],
+      [
+            "submit",
+            "presentar",
+            "to submit / to present"
+      ],
+      [
+            "substitute",
+            "sustituir",
+            "to substitute",
+            {
+                  "yPresent": true
+            }
+      ],
+      [
+            "succeed",
+            "lograr",
+            "to succeed / to achieve"
+      ],
+      [
+            "supply",
+            "suministrar",
+            "to supply"
+      ],
+      [
+            "surprise",
+            "sorprender",
+            "to surprise"
+      ],
+      [
+            "survive",
+            "sobrevivir",
+            "to survive"
+      ],
+      [
+            "suspect",
+            "sospechar",
+            "to suspect"
+      ],
+      [
+            "suspend",
+            "suspender",
+            "to suspend"
+      ],
+      [
+            "switch",
+            "cambiar",
+            "to switch / to change"
+      ],
+      [
+            "taste",
+            "probar",
+            "to taste / to try",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "test",
+            "probar",
+            "to test / to try",
+            {
+                  "stemChange": "o-ue"
+            }
+      ],
+      [
+            "thank",
+            "dar gracias",
+            "to thank",
+            {
+                  "english": {
+                        "base": "thank",
+                        "third": "thanks",
+                        "past": "thanked",
+                        "pp": "thanked",
+                        "ing": "thanking"
+                  }
+            }
+      ],
+      [
+            "transfer",
+            "transferir",
+            "to transfer",
+            {
+                  "stemChange": "e-ie",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "transform",
+            "transformar",
+            "to transform"
+      ],
+      [
+            "transmit",
+            "transmitir",
+            "to transmit"
+      ],
+      [
+            "transport",
+            "transportar",
+            "to transport"
+      ],
+      [
+            "type",
+            "teclear",
+            "to type"
+      ],
+      [
+            "update",
+            "actualizar",
+            "to update"
+      ],
+      [
+            "upload",
+            "subir",
+            "to upload / to go up"
+      ],
+      [
+            "verify",
+            "verificar",
+            "to verify"
+      ],
+      [
+            "view",
+            "ver",
+            "to view / to see",
+            {
+                  "english": {
+                        "base": "view",
+                        "third": "views",
+                        "past": "viewed",
+                        "pp": "viewed",
+                        "ing": "viewing"
+                  }
+            }
+      ],
+      [
+            "violate",
+            "violar",
+            "to violate"
+      ],
+      [
+            "volunteer",
+            "ofrecer",
+            "to offer / to volunteer",
+            {
+                  "yo": "ofrezco"
+            }
+      ],
+      [
+            "warn",
+            "advertir",
+            "to warn",
+            {
+                  "stemChange": "e-ie",
+                  "preteriteStemChange": "e-i",
+                  "gerundStemChange": "e-i"
+            }
+      ],
+      [
+            "weigh",
+            "pesar",
+            "to weigh"
+      ],
+      [
+            "welcome",
+            "recibir",
+            "to welcome / to receive"
+      ],
+      [
+            "whisper",
+            "susurrar",
+            "to whisper"
+      ],
+      [
+            "wrap",
+            "envolver",
+            "to wrap",
+            {
+                  "stemChange": "o-ue",
+                  "participle": "envuelto"
+            }
+      ],
+      [
+            "yawn",
+            "bostezar",
+            "to yawn"
+      ]
+];
+
+    function addVerbToBank(base, infinitive, meaning, opts) {
+      const baseKey = stripTo(base || '');
+      const inf = String(infinitive || '').trim().toLowerCase();
+      if (!baseKey || !inf) return;
+      const options = opts ? clone(opts) : {};
+      const englishOverride = options.english || {};
+      delete options.english;
+      const english = { ...(makeEnglishForms(baseKey)), ...(englishOverride || {}) };
+      if (!VERBS[inf]) {
+        VERBS[inf] = { infinitive: inf, meaning: meaning || `to ${baseKey}`, english, ...options };
+      } else {
+        VERBS[inf].english = VERBS[inf].english || english;
+        VERBS[inf].meaning = VERBS[inf].meaning || meaning || `to ${baseKey}`;
+        Object.keys(options).forEach(key => {
+          if (VERBS[inf][key] === undefined) VERBS[inf][key] = options[key];
+        });
+      }
+      if (!ALIASES[baseKey]) ALIASES[baseKey] = [];
+      if (!ALIASES[baseKey].includes(inf)) ALIASES[baseKey].push(inf);
+    }
+
+    EXTRA_VERB_BANK.forEach(row => addVerbToBank(row[0], row[1], row[2], row[3] || {}));
+
+
+    // Cleanup and precision fixes for entries that need accents, reflexive-style English aliases or non-regular Spanish behavior.
+    Object.assign(VERBS.leer, { participle: 'leído' });
+    Object.assign(VERBS.creer || {}, { participle: 'creído' });
+    if (VERBS.creer) VERBS.creer.participle = 'creído';
+    Object.assign(VERBS.traer, { participle: 'traído' });
+    if (VERBS['oír']) Object.assign(VERBS['oír'], { futureStem: 'oir', conditionalStem: 'oir' });
+    if (VERBS['reír']) Object.assign(VERBS['reír'], { futureStem: 'reir', conditionalStem: 'reir' });
+    if (VERBS['sonreír']) Object.assign(VERBS['sonreír'], { futureStem: 'sonreir', conditionalStem: 'sonreir' });
+    VERBS.convertir = VERBS.convertir || { infinitive: 'convertir', meaning: 'to become / to convert', english: { base: 'become', third: 'becomes', past: 'became', pp: 'become', ing: 'becoming' } };
+    Object.assign(VERBS.convertir, {
+      infinitive: 'convertir',
+      meaning: VERBS.convertir.meaning || 'to become / to convert',
+      english: { base: 'become', third: 'becomes', past: 'became', pp: 'become', ing: 'becoming' },
+      present: ['convierto', 'conviertes', 'convierte', 'convertimos', 'convierten'],
+      preterite: ['convertí', 'convertiste', 'convirtió', 'convertimos', 'convirtieron'],
+      gerund: 'convirtiendo'
+    });
+    ALIASES['become'] = ['convertir'];
+    ALIASES['enforce'] = ['cumplir'];
+    ALIASES['lock'] = ['cerrar'];
+    ALIASES['thank'] = ['agradecer'];
+    delete VERBS.hacerse;
+    delete VERBS['hacer cumplir'];
+    delete VERBS['cerrar con llave'];
+    delete VERBS['dar gracias'];
+
+    let currentRows = [];
+    let currentVerb = null;
+    let currentMatches = [];
+
+    function stripTo(text) {
+      return text.trim().toLowerCase().replace(/^to\s+/, '').replace(/\s+/g, ' ');
+    }
+
+    function titleCase(text) {
+      if (!text) return '';
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function isValidSpanishInfinitive(text) {
+      return /^(?:[a-záéíóúñü]+)(ar|er|ir)$/i.test(text.trim());
+    }
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadCustomVerbs() {
+      try {
+        return JSON.parse(localStorage.getItem('customSpanishVerbs') || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveCustomVerbs(data) {
+      localStorage.setItem('customSpanishVerbs', JSON.stringify(data));
+    }
+
+    function getAllVerbs() {
+      return { ...VERBS, ...loadCustomVerbs() };
+    }
+
+    function normalizeVerbRecord(record, fallbackInfinitive) {
+      const copy = clone(record || {});
+      copy.infinitive = copy.infinitive || fallbackInfinitive;
+      copy.meaning = copy.meaning || `to ${copy.infinitive}`;
+      copy.english = copy.english || makeEnglishForms(copy.meaning.replace(/^to\s+/, ''));
+      return copy;
+    }
+
+    function makeEnglishForms(base) {
+      const clean = stripTo(base || 'do');
+      return {
+        base: clean,
+        third: addThirdPerson(clean),
+        past: addEd(clean),
+        pp: addEd(clean),
+        ing: addIng(clean)
+      };
+    }
+
+    function splitAlternates(text) {
+      return String(text).split('/').map(s => s.trim()).filter(Boolean);
+    }
+
+    function mapAlternates(text, fn) {
+      return splitAlternates(text).map(fn).join(' / ');
+    }
+
+    function addThirdPerson(text) {
+      return mapAlternates(text, word => {
+        const parts = word.split(' ');
+        const first = parts[0];
+        const rest = parts.slice(1).join(' ');
+        let out;
+        if (/[^aeiou]y$/i.test(first)) out = first.slice(0, -1) + 'ies';
+        else if (/(s|sh|ch|x|z|o)$/i.test(first)) out = first + 'es';
+        else out = first + 's';
+        return rest ? `${out} ${rest}` : out;
+      });
+    }
+
+    function addEd(text) {
+      return mapAlternates(text, word => {
+        const parts = word.split(' ');
+        const first = parts[0];
+        const rest = parts.slice(1).join(' ');
+        let out;
+        if (/e$/i.test(first)) out = first + 'd';
+        else if (/[^aeiou]y$/i.test(first)) out = first.slice(0, -1) + 'ied';
+        else out = first + 'ed';
+        return rest ? `${out} ${rest}` : out;
+      });
+    }
+
+    function addIng(text) {
+      return mapAlternates(text, word => {
+        const parts = word.split(' ');
+        const first = parts[0];
+        const rest = parts.slice(1).join(' ');
+        let out;
+        if (/ie$/i.test(first)) out = first.slice(0, -2) + 'ying';
+        else if (/e$/i.test(first) && !/ee$/i.test(first)) out = first.slice(0, -1) + 'ing';
+        else out = first + 'ing';
+        return rest ? `${out} ${rest}` : out;
+      });
+    }
+
+    function regularPresent(inf) {
+      const stem = inf.slice(0, -2);
+      const ending = inf.slice(-2);
+      if (ending === 'ar') return [stem + 'o', stem + 'as', stem + 'a', stem + 'amos', stem + 'an'];
+      if (ending === 'er') return [stem + 'o', stem + 'es', stem + 'e', stem + 'emos', stem + 'en'];
+      return [stem + 'o', stem + 'es', stem + 'e', stem + 'imos', stem + 'en'];
+    }
+
+    function regularPreterite(inf) {
+      const stem = inf.slice(0, -2);
+      const ending = inf.slice(-2);
+      if (ending === 'ar') return [stem + 'é', stem + 'aste', stem + 'ó', stem + 'amos', stem + 'aron'];
+      return [stem + 'í', stem + 'iste', stem + 'ió', stem + 'imos', stem + 'ieron'];
+    }
+
+    function regularImperfect(inf) {
+      const stem = inf.slice(0, -2);
+      const ending = inf.slice(-2);
+      if (ending === 'ar') return [stem + 'aba', stem + 'abas', stem + 'aba', stem + 'ábamos', stem + 'aban'];
+      return [stem + 'ía', stem + 'ías', stem + 'ía', stem + 'íamos', stem + 'ían'];
+    }
+
+    function futureForms(stem) {
+      return [stem + 'é', stem + 'ás', stem + 'á', stem + 'emos', stem + 'án'];
+    }
+
+    function conditionalForms(stem) {
+      return [stem + 'ía', stem + 'ías', stem + 'ía', stem + 'íamos', stem + 'ían'];
+    }
+
+    function regularParticiple(inf) {
+      const stem = inf.slice(0, -2);
+      const ending = inf.slice(-2);
+      return ending === 'ar' ? stem + 'ado' : stem + 'ido';
+    }
+
+    function regularGerund(inf) {
+      const stem = inf.slice(0, -2);
+      const ending = inf.slice(-2);
+      return ending === 'ar' ? stem + 'ando' : stem + 'iendo';
+    }
+
+
+    function applyStemChange(stem, pattern) {
+      const rules = {
+        'e-ie': ['e', 'ie'],
+        'o-ue': ['o', 'ue'],
+        'e-i': ['e', 'i'],
+        'o-u': ['o', 'u'],
+        'u-ue': ['u', 'ue']
+      };
+      const rule = rules[pattern];
+      if (!rule) return stem;
+      const [from, to] = rule;
+      const index = stem.lastIndexOf(from);
+      if (index < 0) return stem;
+      return stem.slice(0, index) + to + stem.slice(index + from.length);
+    }
+
+    function presentForVerb(verb) {
+      if (verb.present) return verb.present;
+      const inf = verb.infinitive;
+      const stem = inf.slice(0, -2);
+      const ending = inf.slice(-2);
+      let forms = regularPresent(inf);
+
+      if (verb.yPresent || (inf.endsWith('uir') && !inf.endsWith('guir'))) {
+        forms = [stem + 'yo', stem + 'yes', stem + 'ye', stem + (ending === 'ir' ? 'imos' : 'emos'), stem + 'yen'];
+      }
+
+      if (verb.stemChange) {
+        const changed = applyStemChange(stem, verb.stemChange);
+        const endings = ending === 'ar' ? ['o', 'as', 'a', 'amos', 'an'] : ending === 'er' ? ['o', 'es', 'e', 'emos', 'en'] : ['o', 'es', 'e', 'imos', 'en'];
+        forms = [changed + endings[0], changed + endings[1], changed + endings[2], stem + endings[3], changed + endings[4]];
+      }
+
+      if (!verb.yo) {
+        if (/(acer|ecer|ocer|ucir)$/i.test(inf) && inf !== 'hacer' && inf !== 'cocer') {
+          forms[0] = stem + 'zco';
+        }
+        if (/(ger|gir)$/i.test(inf) && !inf.endsWith('guir')) {
+          forms[0] = stem.slice(0, -1) + 'jo';
+        }
+      }
+
+      if (verb.yo) forms[0] = verb.yo;
+      return forms;
+    }
+
+    function preteriteForVerb(verb) {
+      if (verb.preterite) return verb.preterite;
+      const inf = verb.infinitive;
+      const stem = inf.slice(0, -2);
+      const ending = inf.slice(-2);
+      const forms = regularPreterite(inf);
+
+      if (ending === 'ar') {
+        if (stem.endsWith('c')) forms[0] = stem.slice(0, -1) + 'qué';
+        if (stem.endsWith('g')) forms[0] = stem + 'ué';
+        if (stem.endsWith('z')) forms[0] = stem.slice(0, -1) + 'cé';
+      }
+
+      if ((ending === 'er' || ending === 'ir') && /[aeiouáéíóú]$/i.test(stem)) {
+        forms[2] = stem + 'yó';
+        forms[4] = stem + 'yeron';
+      }
+
+      if (verb.preteriteStemChange && ending === 'ir') {
+        const changed = applyStemChange(stem, verb.preteriteStemChange);
+        forms[2] = changed + 'ió';
+        forms[4] = changed + 'ieron';
+      }
+
+      if (verb.preteriteYo) forms[0] = verb.preteriteYo;
+      return forms;
+    }
+
+    function gerundForVerb(verb) {
+      if (verb.gerund) return verb.gerund;
+      const inf = verb.infinitive;
+      const stem = inf.slice(0, -2);
+      const ending = inf.slice(-2);
+      if ((ending === 'er' || ending === 'ir') && /[aeiouáéíóú]$/i.test(stem)) return stem + 'yendo';
+      if (verb.gerundStemChange && (ending === 'er' || ending === 'ir')) return applyStemChange(stem, verb.gerundStemChange) + 'iendo';
+      return regularGerund(inf);
+    }
+
+    function getVerbByInfinitive(infinitive) {
+      const all = getAllVerbs();
+      const record = all[infinitive] || { infinitive, meaning: `to ${infinitive}`, english: makeEnglishForms(infinitive) };
+      return normalizeVerbRecord(record, infinitive);
+    }
+
+    function spanishFormsFor(verb) {
+      const inf = verb.infinitive;
+      const gerund = gerundForVerb(verb);
+      const participle = verb.participle || regularParticiple(inf);
+      const present = presentForVerb(verb);
+      const preterite = preteriteForVerb(verb);
+      const imperfect = verb.imperfect || regularImperfect(inf);
+      const future = verb.future || futureForms(verb.futureStem || inf);
+      const conditional = verb.conditional || conditionalForms(verb.conditionalStem || verb.futureStem || inf);
+
+      return {
+        present,
+        preterite,
+        imperfect,
+        presentProgressive: HELPERS.estar.present.map(x => `${x} ${gerund}`),
+        presentPerfect: HELPERS.haber.present.map(x => `${x} ${participle}`),
+        pastPerfect: HELPERS.haber.imperfect.map(x => `${x} ${participle}`),
+        presentPerfectProgressive: HELPERS.haber.present.map(x => `${x} estado ${gerund}`),
+        pastPerfectProgressive: HELPERS.haber.imperfect.map(x => `${x} estado ${gerund}`),
+        future,
+        futureProgressive: HELPERS.estar.future.map(x => `${x} ${gerund}`),
+        futurePerfect: HELPERS.haber.future.map(x => `${x} ${participle}`),
+        futurePerfectProgressive: HELPERS.haber.future.map(x => `${x} estado ${gerund}`),
+        conditional,
+        conditionalProgressive: HELPERS.estar.conditional.map(x => `${x} ${gerund}`),
+        conditionalPerfect: HELPERS.haber.conditional.map(x => `${x} ${participle}`),
+        conditionalPerfectProgressive: HELPERS.haber.conditional.map(x => `${x} estado ${gerund}`)
+      };
+    }
+
+    function englishPhrase(verb, tenseId, person) {
+      const e = verb.english || makeEnglishForms(verb.meaning || verb.infinitive);
+      const s = person.subject;
+      const base = e.base;
+      const third = e.third || addThirdPerson(base);
+      const past = e.past || addEd(base);
+      const pp = e.pp || past;
+      const ing = e.ing || addIng(base);
+
+      if (e.type === 'beIdentity' || e.type === 'beLocation') {
+        return englishBePhrase(tenseId, person);
+      }
+
+      if (e.type === 'ability') {
+        return englishAbilityPhrase(tenseId, person);
+      }
+
+      switch (tenseId) {
+        case 'present': return `${s} ${person.key === 'hsi' ? third : base}`;
+        case 'preterite': return `${s} ${past}`;
+        case 'imperfect': return `${s} used to ${base} / ${s} ${person.was} ${ing}`;
+        case 'presentProgressive': return `${s} ${person.be} ${ing}`;
+        case 'presentPerfect': return `${s} ${person.have} ${pp}`;
+        case 'pastPerfect': return `${s} had ${pp}`;
+        case 'presentPerfectProgressive': return `${s} ${person.have} been ${ing}`;
+        case 'pastPerfectProgressive': return `${s} had been ${ing}`;
+        case 'future': return `${s} will ${base}`;
+        case 'futureProgressive': return `${s} will be ${ing}`;
+        case 'futurePerfect': return `${s} will have ${pp}`;
+        case 'futurePerfectProgressive': return `${s} will have been ${ing}`;
+        case 'conditional': return `${s} would ${base}`;
+        case 'conditionalProgressive': return `${s} would be ${ing}`;
+        case 'conditionalPerfect': return `${s} would have ${pp}`;
+        case 'conditionalPerfectProgressive': return `${s} would have been ${ing}`;
+        default: return '';
+      }
+    }
+
+    function englishBePhrase(tenseId, person) {
+      const s = person.subject;
+      switch (tenseId) {
+        case 'present': return `${s} ${person.be}`;
+        case 'preterite': return `${s} ${person.was}`;
+        case 'imperfect': return `${s} ${person.was} / used to be`;
+        case 'presentProgressive': return `${s} ${person.be} being`;
+        case 'presentPerfect': return `${s} ${person.have} been`;
+        case 'pastPerfect': return `${s} had been`;
+        case 'presentPerfectProgressive': return `${s} ${person.have} been being`;
+        case 'pastPerfectProgressive': return `${s} had been being`;
+        case 'future': return `${s} will be`;
+        case 'futureProgressive': return `${s} will be being`;
+        case 'futurePerfect': return `${s} will have been`;
+        case 'futurePerfectProgressive': return `${s} will have been being`;
+        case 'conditional': return `${s} would be`;
+        case 'conditionalProgressive': return `${s} would be being`;
+        case 'conditionalPerfect': return `${s} would have been`;
+        case 'conditionalPerfectProgressive': return `${s} would have been being`;
+        default: return '';
+      }
+    }
+
+    function englishAbilityPhrase(tenseId, person) {
+      const s = person.subject;
+      const ablePresent = person.key === 'hsi' ? 'can / is able to' : person.key === 'i' ? 'can / am able to' : 'can / are able to';
+      switch (tenseId) {
+        case 'present': return `${s} ${ablePresent}`;
+        case 'preterite': return person.key === 'hsi' ? `${s} could / was able to` : person.key === 'i' ? `${s} could / was able to` : `${s} could / were able to`;
+        case 'imperfect': return `${s} could / used to be able to`;
+        case 'presentProgressive': return `${s} ${person.be} being able to`;
+        case 'presentPerfect': return `${s} ${person.have} been able to`;
+        case 'pastPerfect': return `${s} had been able to`;
+        case 'presentPerfectProgressive': return `${s} ${person.have} been being able to`;
+        case 'pastPerfectProgressive': return `${s} had been being able to`;
+        case 'future': return `${s} will be able to`;
+        case 'futureProgressive': return `${s} will be being able to`;
+        case 'futurePerfect': return `${s} will have been able to`;
+        case 'futurePerfectProgressive': return `${s} will have been being able to`;
+        case 'conditional': return `${s} would be able to`;
+        case 'conditionalProgressive': return `${s} would be being able to`;
+        case 'conditionalPerfect': return `${s} would have been able to`;
+        case 'conditionalPerfectProgressive': return `${s} would have been being able to`;
+        default: return '';
+      }
+    }
+
+    function buildRows(verb) {
+      const s = spanishFormsFor(verb);
+      return TENSES.map(tense => {
+        const cells = PEOPLE.map(person => ({
+          spanish: s[tense.id][person.idx],
+          english: englishPhrase(verb, tense.id, person)
+        }));
+        return { tense, cells };
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function renderTable(verb) {
+      currentVerb = verb;
+      currentRows = buildRows(verb);
+      document.getElementById('verbTitle').textContent = titleCase(verb.infinitive);
+      document.getElementById('verbMeta').textContent = verb.meaning || '';
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = currentRows.map(row => `
+        <tr>
+          <td><div class="tense-name">${escapeHtml(row.tense.name)}</div><div class="tense-hint">${escapeHtml(row.tense.hint)}</div></td>
+          ${row.cells.map(cell => `<td><span class="spanish">${escapeHtml(cell.spanish)}</span><span class="english">${escapeHtml(cell.english)}</span></td>`).join('')}
+        </tr>
+      `).join('');
+    }
+
+    function setStatus(text, mode) {
+      const el = document.getElementById('status');
+      el.textContent = text;
+      el.className = 'status ' + (mode || '');
+    }
+
+    function updateMatchBox(matches) {
+      const box = document.getElementById('matchBox');
+      const select = document.getElementById('matchSelect');
+      select.innerHTML = '';
+      currentMatches = matches;
+      if (!matches || matches.length <= 1) {
+        box.classList.add('hidden');
+        return;
+      }
+      matches.forEach(inf => {
+        const verb = getVerbByInfinitive(inf);
+        const option = document.createElement('option');
+        option.value = inf;
+        option.textContent = `${titleCase(inf)} — ${verb.meaning}`;
+        select.appendChild(option);
+      });
+      box.classList.remove('hidden');
+    }
+
+    function resolveInput() {
+      const rawEnglish = document.getElementById('englishInput').value.trim();
+      const rawSpanish = document.getElementById('spanishOverride').value.trim().toLowerCase();
+      const key = stripTo(rawEnglish);
+      if (rawSpanish) {
+        if (!isValidSpanishInfinitive(rawSpanish)) {
+          setStatus('Spanish override must end in -ar, -er or -ir.', 'warn');
+          return null;
+        }
+        const existing = getAllVerbs()[rawSpanish];
+        const verb = existing ? getVerbByInfinitive(rawSpanish) : {
+          infinitive: rawSpanish,
+          meaning: rawEnglish ? `to ${key}` : `to ${rawSpanish}`,
+          english: makeEnglishForms(key || rawSpanish)
+        };
+        updateMatchBox([]);
+        return normalizeVerbRecord(verb, rawSpanish);
+      }
+
+      if (key && ALIASES[key]) {
+        const matches = ALIASES[key].filter(inf => getAllVerbs()[inf]);
+        updateMatchBox(matches);
+        const chosen = matches.length > 1 ? document.getElementById('matchSelect').value || matches[0] : matches[0];
+        return getVerbByInfinitive(chosen);
+      }
+
+      if (key && getAllVerbs()[key]) {
+        updateMatchBox([]);
+        return getVerbByInfinitive(key);
+      }
+
+      if (key && isValidSpanishInfinitive(key)) {
+        updateMatchBox([]);
+        return getVerbByInfinitive(key);
+      }
+
+      updateMatchBox([]);
+      setStatus('Verb not found. Enter the Spanish infinitive override, then generate again.', 'warn');
+      return null;
+    }
+
+    function generate() {
+      const verb = resolveInput();
+      if (!verb) return;
+      renderTable(verb);
+      setStatus(`Generated ${titleCase(verb.infinitive)} — ${verb.meaning}`, 'ok');
+    }
+
+    function tableAsText(delimiter) {
+      const header = ['Tense', ...PEOPLE.map(p => p.label)].join(delimiter);
+      const rows = currentRows.map(row => {
+        const cells = [row.tense.name, ...row.cells.map(c => `${c.spanish}\n${c.english}`)];
+        return cells.map(c => String(c).replaceAll('"', '""')).map(c => delimiter === ',' ? `"${c}"` : c).join(delimiter);
+      });
+      return [header, ...rows].join('\n');
+    }
+
+    async function copyTable() {
+      const text = tableAsText('\t');
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus('Copied the chart to your clipboard.', 'ok');
+      } catch (_) {
+        setStatus('Copy failed. Your browser may block clipboard access.', 'warn');
+      }
+    }
+
+    function downloadCsv() {
+      const csv = tableAsText(',');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const name = currentVerb ? currentVerb.infinitive : 'verb';
+      a.href = url;
+      a.download = `${name}_16_tenses.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setStatus('CSV downloaded.', 'ok');
+    }
+
+    function saveCustom() {
+      const english = document.getElementById('customEnglish').value.trim();
+      const spanish = document.getElementById('customSpanish').value.trim().toLowerCase();
+      const meaning = document.getElementById('customMeaning').value.trim() || (english ? `to ${stripTo(english)}` : `to ${spanish}`);
+      if (!english || !isValidSpanishInfinitive(spanish)) {
+        setStatus('Enter an English verb and a valid Spanish infinitive ending in -ar, -er or -ir.', 'warn');
+        return;
+      }
+      const data = loadCustomVerbs();
+      data[spanish] = { infinitive: spanish, meaning, english: makeEnglishForms(english) };
+      saveCustomVerbs(data);
+      ALIASES[stripTo(english)] = [spanish];
+      refreshLists();
+      document.getElementById('englishInput').value = english;
+      document.getElementById('spanishOverride').value = spanish;
+      generate();
+      setStatus(`Saved custom verb ${titleCase(spanish)}.`, 'ok');
+    }
+
+    function clearCustom() {
+      localStorage.removeItem('customSpanishVerbs');
+      refreshLists();
+      setStatus('Custom verbs cleared from this browser.', 'ok');
+    }
+
+    function refreshLists() {
+      const custom = loadCustomVerbs();
+      Object.values(custom).forEach(verb => {
+        const key = stripTo((verb.english && verb.english.base) || (verb.meaning || '').replace(/^to\s+/, ''));
+        if (key && !ALIASES[key]) ALIASES[key] = [verb.infinitive];
+      });
+      const all = getAllVerbs();
+      const bank = Object.keys(ALIASES)
+        .sort((a, b) => a.localeCompare(b))
+        .map(key => `${key} → ${ALIASES[key].join(' / ')}`)
+        .join('\n');
+      document.getElementById('wordBank').value = bank;
+
+      const datalist = document.getElementById('verbOptions');
+      datalist.innerHTML = '';
+      Object.keys(ALIASES).sort().forEach(key => {
+        const option = document.createElement('option');
+        option.value = key;
+        datalist.appendChild(option);
+      });
+      Object.keys(all).sort().forEach(inf => {
+        const option = document.createElement('option');
+        option.value = inf;
+        datalist.appendChild(option);
+      });
+
+      const quick = ['ser', 'estar', 'tener', 'hacer', 'poder', 'decir', 'ir', 'ver', 'dar', 'querer', 'hablar', 'comer', 'escribir', 'dormir'];
+      document.getElementById('quickList').innerHTML = quick.map(inf => `<button type="button" class="chip" data-inf="${inf}">${titleCase(inf)}</button>`).join('');
+      document.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('englishInput').value = btn.dataset.inf;
+          document.getElementById('spanishOverride').value = '';
+          generate();
+        });
+      });
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', generate);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('copyBtn').addEventListener('click', copyTable);
+    document.getElementById('csvBtn').addEventListener('click', downloadCsv);
+    document.getElementById('saveCustomBtn').addEventListener('click', saveCustom);
+    document.getElementById('clearCustomBtn').addEventListener('click', clearCustom);
+    document.getElementById('matchSelect').addEventListener('change', generate);
+    document.getElementById('englishInput').addEventListener('keydown', event => {
+      if (event.key === 'Enter') generate();
+    });
+    document.getElementById('spanishOverride').addEventListener('keydown', event => {
+      if (event.key === 'Enter') generate();
+    });
+
+    refreshLists();
+    document.getElementById('englishInput').value = 'speak';
+    renderTable(getVerbByInfinitive('hablar'));
+    setStatus(`Ready. Expanded bank loaded with ${Object.keys(ALIASES).length} English verb lookups and ${Object.keys(getAllVerbs()).length} Spanish infinitives. Try: negotiate, repair, drive, translate, build or write.`, '');
+  </script>
+</body>
+</html>
